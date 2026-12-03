@@ -1,0 +1,2852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>Computer Science Weeks 1–7: Interactive Learning Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --rule-strong: 1px solid var(--on-surface);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --state-bar-primary: 3px solid var(--primary);
+      --state-bar-positive: 3px solid var(--tertiary);
+      --state-bar-error: 3px solid var(--error);
+      --state-bar-warning: 3px solid var(--warning);
+
+      /* Shared semantic & focus tokens */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #8e6a00;
+      --warning-container: #fcf4d6;
+      --error-container: #fff1f1;
+      --focus: var(--primary);
+
+      /* Code surface tokens */
+      --code-bg: #161616;
+      --code-fg: #f4f4f4;
+      --code-muted: #a8a8a8;
+      --code-accent: #78a9ff;
+      --code-line-highlight: #262626;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.25vw, 2.0625rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.3125rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      text-align: left;
+    }
+    .headline-display {
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+    .headline-display strong { font-weight: 600; }
+
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.2;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-md);
+    }
+    .section-title strong { font-weight: 600; }
+
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: var(--space-sm);
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+    .prose + .prose { margin-top: var(--space-md); }
+
+    p { margin: 0 0 var(--space-md) 0; }
+    p:last-child { margin-bottom: 0; }
+
+    code {
+      font-family: var(--font-label);
+      font-size: 0.9em;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: 0.1em var(--space-xs);
+    }
+
+    /* Site Header & 4-Page Navigation */
+    .site-header {
+      border-bottom: var(--rule);
+      background: var(--background);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) 0 var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .header-brand {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .header-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-tile {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--indicator);
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .progress-value {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--on-surface);
+    }
+
+    .page-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: var(--rule);
+      margin-top: var(--space-sm);
+    }
+    .page-tab {
+      appearance: none;
+      background: var(--background);
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-right: var(--rule);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      font-family: var(--font-body);
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .page-tab:last-child { border-right: 0; }
+    .page-tab:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .page-tab.is-active {
+      border-bottom: var(--indicator);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .page-tab-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .page-tab-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .page-tab-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Tags / Chips (Carbon: --rounded-full, 24px tall) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    .tag-done {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+
+    /* Layers & Grids */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-lg);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+    }
+    .key-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--indicator);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-even {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Page Sections */
+    .study-page {
+      display: none;
+      gap: var(--space-2xl);
+    }
+    .study-page.is-active {
+      display: grid;
+      animation: pageEnter var(--dur-short) var(--ease-out);
+    }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-hero {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .content-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Code Blocks */
+    .code-panel {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline);
+      color: var(--code-muted);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .code-body {
+      padding: var(--space-md);
+      margin: 0;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .code-line {
+      display: block;
+      padding: 0 var(--space-xs);
+    }
+    .code-line.is-highlighted {
+      background: var(--code-line-highlight);
+      border-left: 2px solid var(--code-accent);
+    }
+    .code-num {
+      color: var(--code-muted);
+      user-select: none;
+      display: inline-block;
+      width: 2.2em;
+    }
+    .code-output {
+      border-top: 1px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--code-line-highlight);
+      color: var(--code-accent);
+      font-size: 0.8125rem;
+    }
+
+    /* Buttons (Carbon square corners, flush-left text) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      appearance: none;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border: 1px solid transparent;
+      border-radius: 0;
+      cursor: pointer;
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover { background: var(--primary-container); color: var(--on-primary-container); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding-right: var(--space-md);
+    }
+    .btn-ghost:hover { background: var(--surface-container); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Compact choice buttons for classifiers */
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      appearance: none;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: 0;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .choice-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .choice-btn.is-correct {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+    .choice-btn.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+      font-weight: 600;
+    }
+
+    /* Form Controls */
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+      min-width: 160px;
+      flex: 1 1 180px;
+    }
+    .field label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .input, .select {
+      height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      padding: 0 var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      border-radius: var(--rounded);
+      width: 100%;
+    }
+    .select { padding-right: var(--space-xl); }
+    .layer .input, .layer .select { background: var(--background); }
+    .input:focus, .select:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: 0;
+    }
+
+    /* Tables (Carbon: zebra striping, mono uppercase headers, no vertical lines) */
+    .data-table-wrap { overflow-x: auto; }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-strong);
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    .data-table tbody tr:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+    .num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Notifications & Feedback */
+    .notice {
+      background: var(--surface-container);
+      border-left: var(--state-bar-primary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .notice-positive {
+      background: var(--positive-container);
+      border-left: var(--state-bar-positive);
+    }
+    .notice-error {
+      background: var(--error-container);
+      border-left: var(--state-bar-error);
+    }
+    .notice-warning {
+      background: var(--warning-container);
+      border-left: var(--state-bar-warning);
+    }
+
+    /* Interactive Concept Check Box */
+    .check-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      border-top: var(--indicator);
+    }
+    .check-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .check-item {
+      background: var(--background);
+      padding: var(--space-md);
+      border: var(--rule);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-question {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .feedback-line {
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      display: none;
+    }
+    .feedback-line.is-visible { display: block; }
+    .feedback-line.is-ok {
+      background: var(--positive-container);
+      border-left: var(--state-bar-positive);
+      color: var(--on-surface);
+    }
+    .feedback-line.is-bad {
+      background: var(--error-container);
+      border-left: var(--state-bar-error);
+      color: var(--on-surface);
+    }
+
+    /* SVG Diagram Container */
+    .diagram-box {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive Line-by-Line Debugger / Code Fixer */
+    .interactive-code-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-bottom: var(--rule);
+    }
+    .interactive-code-row:last-child { border-bottom: 0; }
+    .interactive-code-row code {
+      background: transparent;
+      padding: 0;
+      font-size: 0.875rem;
+    }
+
+    /* Collapsible Reference Drawer */
+    details.inline-drawer {
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+    details.inline-drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.inline-drawer summary::-webkit-details-marker { display: none; }
+    details.inline-drawer[open] summary {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Page Footer Navigation */
+    .page-footer-nav {
+      border-top: var(--rule-strong);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Site Footer */
+    .site-footer {
+      border-top: var(--rule);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .split-asymmetric,
+      .split-even {
+        grid-template-columns: 1fr;
+      }
+      .page-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .page-tab:nth-child(2) { border-right: 0; }
+      .page-tab:nth-child(1),
+      .page-tab:nth-child(2) { border-bottom: var(--rule); }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .header-inner { padding: var(--space-md) var(--space-md) 0 var(--space-md); }
+      .page-nav { grid-template-columns: 1fr; }
+      .page-tab { border-right: 0; border-bottom: var(--rule); }
+      .interactive-code-row { grid-template-columns: 1fr; gap: var(--space-xs); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="header-brand">
+          <span class="label">IFYCO002 Computer Science · Weeks 1–7 Study Companion</span>
+          <h1 class="headline-display">From <strong>First Principles</strong> to <strong>Tested Python</strong></h1>
+        </div>
+        <div class="header-status">
+          <div class="progress-tile" aria-live="polite">
+            <div>
+              <span class="label">Mastery Progress</span>
+              <div class="progress-value" id="overall-progress-text">0 / 16 Checks</div>
+            </div>
+            <span class="tag" id="overall-pct-tag">0%</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="exportStudySummary()">Export Summary</button>
+            <button type="button" class="btn btn-ghost" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progress</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="page-nav" aria-label="Course study pages">
+        <button type="button" class="page-tab is-active" id="nav-page-1" onclick="goToPage(1)" aria-current="page">
+          <span class="page-tab-kicker">
+            <span>Page 01 · Weeks 1–2</span>
+            <span class="tag" id="badge-page-1">0/4</span>
+          </span>
+          <span class="page-tab-title">CS Foundations, Python &amp; Selection</span>
+          <span class="page-tab-meta">Heathcote Ch 10, 53, 54, 57</span>
+        </button>
+
+        <button type="button" class="page-tab" id="nav-page-2" onclick="goToPage(2)">
+          <span class="page-tab-kicker">
+            <span>Page 02 · Weeks 3–4</span>
+            <span class="tag" id="badge-page-2">0/4</span>
+          </span>
+          <span class="page-tab-title">Flowcharts, Loops, Lists &amp; Functions</span>
+          <span class="page-tab-meta">Heathcote Ch 12, 33, 50, 55, 56</span>
+        </button>
+
+        <button type="button" class="page-tab" id="nav-page-3" onclick="goToPage(3)">
+          <span class="page-tab-kicker">
+            <span>Page 03 · Weeks 5–6</span>
+            <span class="tag" id="badge-page-3">0/4</span>
+          </span>
+          <span class="page-tab-title">Decomposition, Abstraction &amp; Files</span>
+          <span class="page-tab-meta">Heathcote Ch 47–52 · Python Ch 9, 12</span>
+        </button>
+
+        <button type="button" class="page-tab" id="nav-page-4" onclick="goToPage(4)">
+          <span class="page-tab-kicker">
+            <span>Page 04 · Week 7 / Ch 7</span>
+            <span class="tag" id="badge-page-4">0/4</span>
+          </span>
+          <span class="page-tab-title">Testing, Debugging &amp; Optimisation</span>
+          <span class="page-tab-meta">Heathcote Ch 11, 57, 59 · Appendix A</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: WEEKS 1–2                                                   -->
+    <!-- =================================================================== -->
+    <article class="study-page is-active" id="page-1" aria-label="Page 1: Foundations, Python Basics and Selection">
+      <div class="page-hero">
+        <span class="label">Page 01 of 04 · Weeks 1–2 · Quiz 1 Prep</span>
+        <h2 class="headline-display"><strong>Computer Science</strong> is Problem Solving — <strong>Python</strong> is the Tool</h2>
+        <p class="prose">
+          Many beginners assume Computer Science means simply typing code, fixing broken computers, or playing games. In reality, Computer Science is the study of computation and problem solving, algorithms and data, and the hardware, software, and networks that run them. Coding is the tool you use to express a solution; problem solving is the skill underneath it.
+        </p>
+        <div class="kpi-strip">
+          <div class="key-tile">
+            <span class="label">Big Idea 01</span>
+            <div class="key-value">Algorithm</div>
+            <span>A precise, step-by-step solution (like a recipe for plov or directions to the library).</span>
+          </div>
+          <div class="key-tile">
+            <span class="label">Big Idea 02</span>
+            <div class="key-value">Data</div>
+            <span>Raw information to process, store, and transform (such as student marks or temperatures).</span>
+          </div>
+          <div class="key-tile">
+            <span class="label">Big Idea 03</span>
+            <div class="key-value">Abstraction</div>
+            <span>Simplifying complexity by hiding unnecessary detail (just as a transit map omits street curves).</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 1.1: Algorithms vs Non-Algorithms & Python Execution -->
+      <section class="content-section">
+        <h3 class="section-title">How <strong>Python</strong> Translates Your Instructions</h3>
+        <div class="split-asymmetric">
+          <div>
+            <p class="prose">
+              Python (named after the comedy troupe Monty Python, not the snake) is a <strong>high-level</strong>, <strong>interpreted</strong> language. High-level means its statements read closely to English; interpreted means a program called the Python interpreter translates and executes your source code line by line from top to bottom, passing instructions to the CPU as machine code before displaying results in the shell.
+            </p>
+            <p class="prose">
+              To write and test programs efficiently, programmers use an Integrated Development Environment (IDE) such as Thonny. An IDE brings together five essential tools in one workspace: an <strong>editor</strong> to write and save files, <strong>syntax highlighting</strong> that colours keywords to expose typos, <strong>auto-complete</strong>, <strong>error diagnostics</strong> pointing to the faulty line, and a <strong>debugger</strong> to step through execution one line at a time.
+            </p>
+            <div class="notice">
+              <span class="label">Syntax Discipline</span>
+              <p>Python enforces strict rules: commands are case-sensitive (<code>print</code> works, <code>Print</code> fails), text strings require matching quotation marks, parentheses must open and close in pairs, and indentation is used only where a code block requires it.</p>
+            </div>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-header">
+              <span>hello.py &amp; variables.py</span>
+              <span>Week 1 · Ch 53, 57</span>
+            </div>
+            <pre class="code-body"><span class="code-line"><span class="code-num">1</span>print("Hello, World!")</span>
+<span class="code-line"><span class="code-num">2</span>print("I am learning Python.")</span>
+<span class="code-line"><span class="code-num">3</span></span>
+<span class="code-line"><span class="code-num">4</span>name = "Dana"</span>
+<span class="code-line"><span class="code-num">5</span>age = 18</span>
+<span class="code-line"><span class="code-num">6</span>print(name, "is", age)</span></pre>
+            <div class="code-output">Output: Hello, World! / I am learning Python. / Dana is 18</div>
+          </div>
+        </div>
+
+        <!-- Check 1: Algorithm or Not -->
+        <div class="check-card" id="check-p1-algo">
+          <div class="check-header">
+            <div>
+              <span class="label">Concept Check 1.1 · Spot the Algorithm</span>
+              <div class="subhead">Distinguish step-by-step procedures from static data</div>
+            </div>
+            <span class="tag" id="status-p1_algo_classify">0 / 4 Answered</span>
+          </div>
+          <div class="card-grid" id="p1-algo-grid"></div>
+        </div>
+      </section>
+
+      <!-- Section 1.2: Data Types, Operators & Syntax Debugger -->
+      <section class="content-section">
+        <h3 class="section-title"><strong>Data Types</strong>, Arithmetic Operators, and <strong>Syntax Rules</strong></h3>
+        <div class="split-even">
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Data Type</th>
+                  <th>Example</th>
+                  <th>Python Name</th>
+                  <th>Usage Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Integer</td>
+                  <td class="num">42, -7</td>
+                  <td><code>int</code></td>
+                  <td>Whole numbers without decimals</td>
+                </tr>
+                <tr>
+                  <td>Real / Float</td>
+                  <td class="num">3.5, 3.14</td>
+                  <td><code>float</code></td>
+                  <td>Numbers with a decimal point</td>
+                </tr>
+                <tr>
+                  <td>Boolean</td>
+                  <td class="num">True, False</td>
+                  <td><code>bool</code></td>
+                  <td>Logical truth values (capitalised)</td>
+                </tr>
+                <tr>
+                  <td>Character</td>
+                  <td class="num">'A'</td>
+                  <td><code>str</code> (len 1)</td>
+                  <td>Single symbol stored as string</td>
+                </tr>
+                <tr>
+                  <td>String</td>
+                  <td class="num">"Hello", "3.14"</td>
+                  <td><code>str</code></td>
+                  <td>Text wrapped in single or double quotes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-header">
+              <span>maths.py — Operator Precedence &amp; Division</span>
+              <span>Week 1</span>
+            </div>
+            <pre class="code-body"><span class="code-line"><span class="code-num">1</span>print(7 + 3 * 2)   # 13  (* before +)</span>
+<span class="code-line"><span class="code-num">2</span>print(17 // 5)     # 3   (integer division)</span>
+<span class="code-line"><span class="code-num">3</span>print(17 % 5)      # 2   (remainder / modulo)</span>
+<span class="code-line"><span class="code-num">4</span>print(2 ** 3)      # 8   (exponentiation)</span>
+<span class="code-line"><span class="code-num">5</span>print(10 / 4)      # 2.5 (true float division)</span></pre>
+            <div class="code-output">Remember: / always returns a float; // discards the remainder; % returns the remainder.</div>
+          </div>
+        </div>
+
+        <!-- Check 2: Data Type Classifier -->
+        <div class="check-card" id="check-p1-types">
+          <div class="check-header">
+            <div>
+              <span class="label">Concept Check 1.2 · Identify the Python Type</span>
+              <div class="subhead">Classify each literal into int, float, str, or bool</div>
+            </div>
+            <span class="tag" id="status-p1_type_classify">0 / 4 Answered</span>
+          </div>
+          <div class="card-grid" id="p1-type-grid"></div>
+        </div>
+
+        <!-- Practice Activity 1.3: Interactive errors.py Fixer -->
+        <div class="check-card">
+          <div class="check-header">
+            <div>
+              <span class="label">Practice Activity 1.3 · Repair errors.py</span>
+              <div class="subhead">Fix all four lines from Week 1 so the program executes cleanly</div>
+            </div>
+            <span class="tag" id="status-p1_errors_fix">0 / 4 Fixed</span>
+          </div>
+          <p class="prose">Each line below comes from the Week 1 <code>errors.py</code> exercise. Select the correct repair for each line and run the simulated Python interpreter.</p>
+          <div id="p1-errors-list"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="runErrorsCheck()">Run errors.py</button>
+          </div>
+          <div class="feedback-line" id="p1-errors-output" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Section 1.3: Good Practice, I/O & Selection (Week 2) -->
+      <section class="content-section">
+        <h3 class="section-title">Good Practice, <strong>Input / Output</strong>, and <strong>Selection</strong></h3>
+        <div class="split-asymmetric">
+          <div>
+            <p class="prose">
+              Code is read far more often than it is written. Good practice means choosing meaningful variable names (<code>user_name</code> instead of <code>x</code>, <code>total_price</code> instead of <code>a</code>, <code>number_of_students</code> instead of <code>n</code>), maintaining consistent 4-space indentation, and writing comments that explain <em>why</em> a step exists rather than merely restating <em>what</em> the line does.
+            </p>
+            <p class="prose">
+              Every interactive program follows an <strong>Input → Process → Output</strong> flow. In Python, <code>input()</code> pauses for user typing and <em>always</em> returns a string. To perform arithmetic on a typed number, you must wrap it in <code>int()</code> or <code>float()</code> — otherwise <code>"18" + 1</code> causes a type error.
+            </p>
+            <p class="prose">
+              Programs make decisions using the <strong>Selection</strong> construct (<code>if</code>, <code>elif</code>, <code>else</code>, or <code>match / case</code>), powered by comparison operators (<code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>) and logical operators (<code>and</code>, <code>or</code>, <code>not</code>). Remember: single <code>=</code> assigns a value; double <code>==</code> compares two values.
+            </p>
+          </div>
+
+          <div class="layer">
+            <span class="label">String Slicing &amp; Methods (Week 2)</span>
+            <p class="prose" style="margin-top: var(--space-sm);">Given <code>word = "Computer"</code> (indexes 0 to 7):</p>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Expression</th>
+                  <th>Result</th>
+                  <th>Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>word[0:4]</code></td><td><code>"Comp"</code></td><td>Indexes 0, 1, 2, 3 (stop 4 excluded)</td></tr>
+                <tr><td><code>word[-1]</code></td><td><code>"r"</code></td><td>Last character from right</td></tr>
+                <tr><td><code>len(word)</code></td><td><code>8</code></td><td>Total character count</td></tr>
+                <tr><td><code>"  Dana  ".strip()</code></td><td><code>"Dana"</code></td><td>Removes outer whitespace</td></tr>
+                <tr><td><code>"banana".count("a")</code></td><td><code>3</code></td><td>Counts substring matches</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Interactive Simulator: weather.py & logic.py -->
+        <div class="split-even">
+          <div class="layer">
+            <span class="label">Interactive Lab · Selection Branch Tracer</span>
+            <p class="prose" style="margin-top: var(--space-xs);">Adjust the inputs for <code>weather.py</code> and <code>nested.py</code> to observe which branch executes.</p>
+            <div class="form-row" style="margin-top: var(--space-md);">
+              <div class="field">
+                <label for="sim-temp">temperature (int)</label>
+                <input class="input" type="number" id="sim-temp" value="25" oninput="updateSelectionSim()">
+              </div>
+              <div class="field">
+                <label for="sim-mark">mark (0–100)</label>
+                <input class="input" type="number" id="sim-mark" value="75" oninput="updateSelectionSim()">
+              </div>
+              <div class="field">
+                <label for="sim-att">attendance (%)</label>
+                <input class="input" type="number" id="sim-att" value="60" oninput="updateSelectionSim()">
+              </div>
+            </div>
+            <div class="notice notice-positive" id="sim-selection-result" style="margin-top: var(--space-md);" aria-live="polite"></div>
+          </div>
+
+          <div class="layer">
+            <span class="label">Truth Table &amp; Boolean Logic</span>
+            <p class="prose" style="margin-top: var(--space-xs);">Toggle <code>A</code> and <code>B</code> to test <code>and</code>, <code>or</code>, and <code>not</code>.</p>
+            <div class="form-row" style="margin-top: var(--space-md);">
+              <div class="field">
+                <label for="bool-a">A (age &gt;= 18)</label>
+                <select class="select" id="bool-a" onchange="updateBooleanSim()">
+                  <option value="true" selected>True</option>
+                  <option value="false">False</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bool-b">B (has_ticket)</label>
+                <select class="select" id="bool-b" onchange="updateBooleanSim()">
+                  <option value="false" selected>False</option>
+                  <option value="true">True</option>
+                </select>
+              </div>
+            </div>
+            <div class="notice" id="sim-boolean-result" style="margin-top: var(--space-md);" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Check 4: Week 2 Selection & Operators Check -->
+        <div class="check-card">
+          <div class="check-header">
+            <div>
+              <span class="label">Concept Check 1.4 · Input, Comparison &amp; Selection</span>
+              <div class="subhead">Verify your understanding of Week 2 concepts</div>
+            </div>
+            <span class="tag" id="status-p1_logic_sim">0 / 3 Answered</span>
+          </div>
+          <div class="card-grid" id="p1-logic-grid"></div>
+        </div>
+      </section>
+
+      <div class="page-footer-nav">
+        <span class="label">End of Page 01 of 04</span>
+        <button type="button" class="btn btn-primary" onclick="goToPage(2)">Next: Page 02 — Flowcharts, Loops &amp; Functions →</button>
+      </div>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: WEEKS 3–4                                                   -->
+    <!-- =================================================================== -->
+    <article class="study-page" id="page-2" aria-label="Page 2: Flowcharts, Algorithm Design, Iteration, Lists and Functions">
+      <div class="page-hero">
+        <span class="label">Page 02 of 04 · Weeks 3–4 · Quiz 2 &amp; Portfolio Task A</span>
+        <h2 class="headline-display"><strong>Draw It First</strong>, Then Code It: <strong>Algorithms</strong>, <strong>Loops</strong>, and <strong>Functions</strong></h2>
+        <p class="prose">
+          Coding directly without planning forces you to wrestle with program logic and Python syntax simultaneously, making mistakes hard to spot. Architects draw blueprints before laying bricks; programmers design steps, flowcharts, and pseudocode before opening the editor. A good algorithm is precise, finite (always ends), correct for all inputs, and efficient.
+        </p>
+      </div>
+
+      <!-- Section 2.1: Flowcharts, Pseudocode & Trace Tables -->
+      <section class="content-section">
+        <h3 class="section-title"><strong>Flowcharts</strong>, Pseudocode, and <strong>Trace Tables</strong></h3>
+        <div class="split-asymmetric">
+          <div>
+            <p class="prose">
+              Flowcharts use four standard shapes connected by directional arrows. An <strong>oval</strong> marks Start or End; a <strong>parallelogram</strong> handles Input or Output; a <strong>rectangle</strong> executes a Process step such as a calculation; and a <strong>diamond</strong> evaluates a Decision with two labelled exits (Yes and No). Loops appear simply as an arrow routing back to an earlier step.
+            </p>
+            <p class="prose">
+              <strong>Pseudocode</strong> bridges human planning and real programming languages using clear keywords like <code>if ... then ... else ... endif</code>, <code>for i = 0 to 9 ... next i</code>, and <code>while ... endwhile</code>. Unlike Python, pseudocode relies on closing keywords rather than colons and indentation, making it portable across any language.
+            </p>
+            <div class="notice notice-warning">
+              <span class="label">Spot the Logic Bug — largest.py (Week 3)</span>
+              <p>In <code>if a &gt; b: print(a)</code> followed by <code>else: print(a)</code>, the program runs without crashing, yet prints <code>8</code> when <code>a = 8, b = 12</code>. A trace table reveals logic errors before users ever encounter them.</p>
+            </div>
+          </div>
+
+          <div class="diagram-box">
+            <span class="label">Flowchart Schematic · Positive or Negative</span>
+            <svg class="diagram-svg" viewBox="0 0 360 350" role="img" aria-label="Flowchart showing Start oval, Input number parallelogram, Decision diamond testing if number is at least 0, branching to Positive or Negative output, and End oval">
+              <defs>
+                <marker id="arrow-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface)"></path>
+                </marker>
+              </defs>
+              <!-- Start Oval -->
+              <rect x="115" y="10" width="130" height="36" rx="18" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
+              <text x="180" y="33" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="12" font-weight="600">START</text>
+              <line x1="180" y1="46" x2="180" y2="68" stroke="var(--on-surface)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
+
+              <!-- Input Parallelogram -->
+              <polygon points="95,70 285,70 265,112 75,112" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.5"></polygon>
+              <text x="180" y="95" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">INPUT number</text>
+              <line x1="180" y1="112" x2="180" y2="134" stroke="var(--on-surface)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
+
+              <!-- Decision Diamond -->
+              <polygon points="180,136 255,178 180,220 105,178" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5"></polygon>
+              <text x="180" y="182" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">number &gt;= 0?</text>
+
+              <!-- Yes / No branches -->
+              <line x1="105" y1="178" x2="72" y2="178" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="72" y1="178" x2="72" y2="236" stroke="var(--on-surface)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
+              <text x="88" y="170" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="700">YES</text>
+
+              <line x1="255" y1="178" x2="288" y2="178" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="288" y1="178" x2="288" y2="236" stroke="var(--on-surface)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
+              <text x="272" y="170" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="11" font-weight="700">NO</text>
+
+              <!-- Output boxes -->
+              <polygon points="22,238 136,238 122,276 8,276" fill="var(--positive-container)" stroke="var(--on-surface)" stroke-width="1.5"></polygon>
+              <text x="72" y="261" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="600">OUTPUT "Positive"</text>
+
+              <polygon points="238,238 352,238 338,276 224,276" fill="var(--error-container)" stroke="var(--on-surface)" stroke-width="1.5"></polygon>
+              <text x="288" y="261" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="600">OUTPUT "Negative"</text>
+
+              <!-- Merge to End -->
+              <line x1="72" y1="276" x2="72" y2="322" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="72" y1="322" x2="113" y2="322" stroke="var(--on-surface)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
+              <line x1="288" y1="276" x2="288" y2="322" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="288" y1="322" x2="247" y2="322" stroke="var(--on-surface)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
+
+              <rect x="115" y="304" width="130" height="36" rx="18" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
+              <text x="180" y="327" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="12" font-weight="600">END</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Check 2.1: Flowchart Symbol Match -->
+        <div class="check-card">
+          <div class="check-header">
+            <div>
+              <span class="label">Concept Check 2.1 · Flowchart Symbol Matcher</span>
+              <div class="subhead">Match each Week 3 step to its standard flowchart shape</div>
+            </div>
+            <span class="tag" id="status-p2_symbol_match">0 / 4 Answered</span>
+          </div>
+          <div class="card-grid" id="p2-symbol-grid"></div>
+        </div>
+
+        <!-- Practice Activity 2.2: Interactive Trace Table -->
+        <div class="check-card">
+          <div class="check-header">
+            <div>
+              <span class="label">Practice Activity 2.2 · Complete the Trace Table</span>
+              <div class="subhead">Hand-trace trace.py before running it</div>
+            </div>
+            <span class="tag" id="status-p2_trace_table">0 / 4 Verified</span>
+          </div>
+          <div class="split-asymmetric">
+            <div class="code-panel">
+              <div class="code-header"><span>trace.py</span><span>Week 3 · Ch 12</span></div>
+              <pre class="code-body"><span class="code-line"><span class="code-num">1</span>total = 0</span>
+<span class="code-line"><span class="code-num">2</span>for n in [4, 7, 1]:</span>
+<span class="code-line"><span class="code-num">3</span>    if n &gt; 3:</span>
+<span class="code-line"><span class="code-num">4</span>        total = total + n</span>
+<span class="code-line"><span class="code-num">5</span>print(total)</span></pre>
+            </div>
+            <div>
+              <p class="prose">Enter the value of <code>total</code> after each step, then verify your trace.</p>
+              <div class="data-table-wrap" style="margin-top: var(--space-sm);">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Step</th>
+                      <th>n</th>
+                      <th>n &gt; 3?</th>
+                      <th>total (Your Answer)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Before loop</td>
+                      <td class="num">—</td>
+                      <td>—</td>
+                      <td class="num"><code>0</code></td>
+                    </tr>
+                    <tr>
+                      <td>Iteration 1</td>
+                      <td class="num">4</td>
+                      <td>True</td>
+                      <td>
+                        <label for="trace-step-1" class="label">total after n=4</label>
+                        <input class="input" type="number" id="trace-step-1" placeholder="Enter int">
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Iteration 2</td>
+                      <td class="num">7</td>
+                      <td>True</td>
+                      <td>
+                        <label for="trace-step-2" class="label">total after n=7</label>
+                        <input class="input" type="number" id="trace-step-2" placeholder="Enter int">
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Iteration 3</td>
+                      <td class="num">1</td>
+                      <td>False</td>
+                      <td>
+                        <label for="trace-step-3" class="label">total after n=1</label>
+                        <input class="input" type="number" id="trace-step-3" placeholder="Enter int">
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Line 5 Output</td>
+                      <td class="num">—</td>
+                      <td>—</td>
+                      <td>
+                        <label for="trace-step-4" class="label">print(total)</label>
+                        <input class="input" type="number" id="trace-step-4" placeholder="Enter int">
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="btn-row" style="margin-top: var(--space-md);">
+                <button type="button" class="btn btn-primary" onclick="verifyTraceTable()">Verify Trace Table</button>
+              </div>
+              <div class="feedback-line" id="p2-trace-feedback" style="margin-top: var(--space-sm);" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2.2: Iteration, Lists & Functions (Week 4) -->
+      <section class="content-section">
+        <h3 class="section-title"><strong>Iteration</strong>, <strong>Lists</strong>, and Modular <strong>Functions</strong></h3>
+        <div class="split-even">
+          <div>
+            <p class="prose">
+              <strong>Iteration</strong> repeats a block of code without copying and pasting. Use a <code>for</code> loop when you know the count or want to visit every item in a collection (count-controlled). Use a <code>while</code> loop when repetition depends on a condition that changes at runtime, such as retrying a login until the password matches (condition-controlled).
+            </p>
+            <p class="prose">
+              Watch out for the three classic loop pitfalls: <strong>off-by-one errors</strong> (<code>range(10)</code> generates 0–9, not 1–10), <strong>infinite loops</strong> (forgetting to update the condition variable in a <code>while</code> loop), and <strong>misplaced indentation</strong> (putting <code>print()</code> inside the loop when it belongs after it).
+            </p>
+            <p class="prose">
+              A <strong>do...until</strong> loop tests its condition at the <em>end</em>, guaranteeing at least one execution. Python simulates this pattern using <code>while True:</code> paired with an <code>if ...: break</code> exit at the bottom.
+            </p>
+          </div>
+
+          <div class="layer">
+            <span class="label">Interactive range() Sequence Explorer</span>
+            <p class="prose" style="margin-top: var(--space-xs);">Experiment with <code>range(start, stop, step)</code> to verify the exact integers generated.</p>
+            <div class="form-row" style="margin-top: var(--space-md);">
+              <div class="field">
+                <label for="range-start">start</label>
+                <input class="input" type="number" id="range-start" value="1" oninput="updateRangeExplorer()">
+              </div>
+              <div class="field">
+                <label for="range-stop">stop (excluded)</label>
+                <input class="input" type="number" id="range-stop" value="6" oninput="updateRangeExplorer()">
+              </div>
+              <div class="field">
+                <label for="range-step">step</label>
+                <input class="input" type="number" id="range-step" value="2" oninput="updateRangeExplorer()">
+              </div>
+            </div>
+            <div class="code-panel" style="margin-top: var(--space-md);">
+              <div class="code-header"><span>Live Output</span><span>for i in range(...)</span></div>
+              <div class="code-output" id="range-explorer-output" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lists & Functions -->
+        <div class="split-asymmetric">
+          <div>
+            <p class="prose">
+              <strong>Lists</strong> store multiple ordered values under one variable name, indexed from <code>0</code>. With <code>marks = [72, 85, 64]</code>, calling <code>marks.append(90)</code> grows the list to four elements, making <code>marks[1]</code> evaluate to <code>85</code> and <code>sum(marks) / len(marks)</code> return <code>77.75</code>.
+            </p>
+            <p class="prose">
+              <strong>Functions</strong> and <strong>procedures</strong> break large programs into small, reusable, testable blocks. A <em>procedure</em> like <code>greet()</code> performs an action without returning a value, whereas a <em>function</em> like <code>def add(a, b): return a + b</code> sends back a result that callers can combine in further expressions such as <code>double(4) + 1</code>. Inside a function, variables such as <code>score = 50</code> have <strong>local scope</strong> and do not overwrite a global variable of the same name outside.
+            </p>
+          </div>
+          <div class="code-panel">
+            <div class="code-header"><span>lists.py, returns.py &amp; scope.py</span><span>Week 4 · Ch 55, 56</span></div>
+            <pre class="code-body"><span class="code-line"><span class="code-num">1</span>marks = [72, 85, 64]</span>
+<span class="code-line"><span class="code-num">2</span>marks.append(90)</span>
+<span class="code-line"><span class="code-num">3</span>print(len(marks), marks[1])  # 4  85</span>
+<span class="code-line"><span class="code-num">4</span></span>
+<span class="code-line"><span class="code-num">5</span>def double(n): return n * 2</span>
+<span class="code-line"><span class="code-num">6</span>print(double(4) + 1)         # 9</span>
+<span class="code-line"><span class="code-num">7</span></span>
+<span class="code-line"><span class="code-num">8</span>score = 10</span>
+<span class="code-line"><span class="code-num">9</span>def add_bonus():</span>
+<span class="code-line"><span class="code-num">10</span>    score = 50</span>
+<span class="code-line"><span class="code-num">11</span>    print("Inside:", score)  # 50</span>
+<span class="code-line"><span class="code-num">12</span>add_bonus()</span>
+<span class="code-line"><span class="code-num">13</span>print("Outside:", score)     # 10</span></pre>
+          </div>
+        </div>
+
+        <!-- Check 2.3: for vs while Picker -->
+        <div class="check-card">
+          <div class="check-header">
+            <div>
+              <span class="label">Concept Check 2.3 · Choose for or while</span>
+              <div class="subhead">Match each task from Week 4 to the right loop construct</div>
+            </div>
+            <span class="tag" id="status-p2_loop_picker">0 / 4 Answered</span>
+          </div>
+          <div class="card-grid" id="p2-loop-grid"></div>
+        </div>
+
+        <!-- Check 2.4: Lists, Parameters & Scope Check -->
+        <div class="check-card">
+          <div class="check-header">
+            <div>
+              <span class="label">Concept Check 2.4 · Lists, Return Values &amp; Scope</span>
+              <div class="subhead">Test your command of Week 4 Python mechanics</div>
+            </div>
+            <span class="tag" id="status-p2_func_check">0 / 3 Answered</span>
+          </div>
+          <div class="card-grid" id="p2-func-grid"></div>
+        </div>
+      </section>
+
+      <div class="page-footer-nav">
+        <button type="button" class="btn btn-secondary" onclick="goToPage(1)">← Previous: Page 01 — Foundations &amp; Selection</button>
+        <button type="button" class="btn btn-primary" onclick="goToPage(3)">Next: Page 03 — Decomposition &amp; File Handling →</button>
+      </div>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3: WEEKS 5–6                                                   -->
+    <!-- =================================================================== -->
+    <article class="study-page" id="page-3" aria-label="Page 3: Problem Analysis, Decomposition, Abstraction and File Handling">
+      <div class="page-hero">
+        <span class="label">Page 03 of 04 · Weeks 5–6 · Quiz 3 &amp; Portfolio Task B</span>
+        <h2 class="headline-display"><strong>Divide</strong> the Problem, <strong>Abstract</strong> the Noise, and <strong>Persist</strong> Your Data</h2>
+        <p class="prose">
+          A big software problem is simply small problems wearing a trench coat. Weeks 5 and 6 shift your focus from individual loops to whole-program architecture: analysing problems with the IPO model, decomposing them into structure charts, hiding detail through abstraction and generalisation, and saving records permanently to files.
+        </p>
+      </div>
+
+      <!-- Section 3.1: IPO, Decomposition & Abstraction -->
+      <section class="content-section">
+        <h3 class="section-title">The <strong>IPO Model</strong>, <strong>Decomposition</strong>, and <strong>Abstraction</strong></h3>
+        <div class="split-asymmetric">
+          <div>
+            <p class="prose">
+              <strong>Problem analysis</strong> starts with the <strong>Input → Process → Output (IPO)</strong> table. In the Household Budget Tracker case study, inputs are the month name, spending category, amount, and <code>"done"</code>; processes validate categories, accumulate totals, and find the highest spend; outputs report totals per category, percentages, and the grand total. Almost every process box later becomes its own Python function.
+            </p>
+            <p class="prose">
+              <strong>Decomposition</strong> divides a complex system top-down into manageable sub-tasks (shown visually in a <strong>structure chart</strong>), while <strong>stepwise refinement</strong> expands each high-level task into concrete implementation steps. Meanwhile, <strong>abstraction</strong> removes unnecessary detail — either <em>representational abstraction</em> (a metro map keeps stations and lines while dropping street geometry) or <em>abstraction by generalisation</em> (turning three repeated <code>print()</code> lines into one parameterised <code>greet(name, course)</code> function).
+            </p>
+            <p class="prose">
+              <strong>Thinking ahead (Ch 48)</strong> means checking <strong>preconditions</strong> before acting — for example, verifying <code>len(marks) == 0</code> in <code>average(marks)</code> so an empty list never triggers a <code>ZeroDivisionError</code> — alongside caching reused values and reusing tested functions.
+            </p>
+          </div>
+
+          <!-- Interactive Structure Chart Inspector -->
+          <div class="diagram-box">
+            <span class="label">Interactive Structure Chart · Click a Node to Inspect</span>
+            <svg class="diagram-svg" viewBox="0 0 380 220" role="img" aria-label="Structure chart for Quiz Game branching into Setup, Play, and Finish">
+              <line x1="190" y1="46" x2="190" y2="75" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="65" y1="75" x2="315" y2="75" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="65" y1="75" x2="65" y2="95" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="190" y1="75" x2="190" y2="95" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="315" y1="75" x2="315" y2="95" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="65" y1="133" x2="65" y2="160" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="190" y1="133" x2="190" y2="152" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="135" y1="152" x2="245" y2="152" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="135" y1="152" x2="135" y2="162" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="245" y1="152" x2="245" y2="162" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="315" y1="133" x2="315" y2="160" stroke="var(--on-surface)" stroke-width="1.5"></line>
+
+              <rect x="120" y="10" width="140" height="36" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
+              <text x="190" y="33" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-body)" font-size="12" font-weight="600">Quiz Game (Root)</text>
+
+              <rect x="15" y="95" width="100" height="38" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
+              <text x="65" y="118" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">Setup</text>
+
+              <rect x="140" y="95" width="100" height="38" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
+              <text x="190" y="118" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">Play</text>
+
+              <rect x="265" y="95" width="100" height="38" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
+              <text x="315" y="118" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">Finish</text>
+
+              <rect x="10" y="160" width="110" height="34" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"></rect>
+              <text x="65" y="181" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">load_questions()</text>
+
+              <rect x="90" y="162" width="90" height="34" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"></rect>
+              <text x="135" y="183" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">ask_q()</text>
+
+              <rect x="200" y="162" width="90" height="34" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"></rect>
+              <text x="245" y="183" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">check_ans()</text>
+
+              <rect x="270" y="160" width="100" height="34" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"></rect>
+              <text x="320" y="181" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">show_score()</text>
+            </svg>
+            <div class="choice-group">
+              <button type="button" class="choice-btn is-selected" onclick="inspectChartNode('setup', this)">Inspect Setup</button>
+              <button type="button" class="choice-btn" onclick="inspectChartNode('play', this)">Inspect Play</button>
+              <button type="button" class="choice-btn" onclick="inspectChartNode('finish', this)">Inspect Finish</button>
+              <button type="button" class="choice-btn" onclick="inspectChartNode('budget', this)">Budget Tracker IPO</button>
+            </div>
+            <div class="notice" id="chart-node-detail" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Check 3.1: Decompose or Abstract -->
+        <div class="check-card">
+          <div class="check-header">
+            <div>
+              <span class="label">Concept Check 3.1 · Decompose vs Abstract</span>
+              <div class="subhead">Distinguish breaking down tasks from hiding detail</div>
+            </div>
+            <span class="tag" id="status-p3_ipo_explorer">0 / 4 Answered</span>
+          </div>
+          <div class="card-grid" id="p3-decomp-grid"></div>
+        </div>
+
+        <!-- Check 3.2: Computational Thinking Techniques (Ch 51-52) -->
+        <div class="check-card">
+          <div class="check-header">
+            <div>
+              <span class="label">Concept Check 3.2 · Problem Solving Techniques (Ch 51–52)</span>
+              <div class="subhead">Match real problems to Backtracking, Heuristics, Data Mining, or Visualisation</div>
+            </div>
+            <span class="tag" id="status-p3_ct_match">0 / 4 Answered</span>
+          </div>
+          <div class="card-grid" id="p3-ct-grid"></div>
+        </div>
+      </section>
+
+      <!-- Section 3.2: Tuples, Dictionaries, File Handling & Standard Libraries -->
+      <section class="content-section">
+        <h3 class="section-title"><strong>Tuples</strong>, <strong>Dictionaries</strong>, <strong>File I/O</strong>, and <strong>Standard Libraries</strong></h3>
+        <div class="split-even">
+          <div>
+            <p class="prose">
+              Variables forget the moment a program finishes; files remember. Using Python's <code>with open(filename, mode) as f:</code> guarantees the file closes cleanly afterwards. Mode <code>"w"</code> creates a new file or <strong>wipes</strong> existing contents; mode <code>"a"</code> appends new lines onto the end; and mode <code>"r"</code> reads existing content (raising <code>FileNotFoundError</code> if the file does not exist).
+            </p>
+            <p class="prose">
+              Structured text files store one record per line with comma-separated fields such as <code>"Dana,85\n"</code>. Calling <code>line.strip().split(",")</code> removes the trailing newline and splits the record into a list of strings. Wrap file reads in <code>try ... except FileNotFoundError:</code> so missing files show a friendly notice instead of crashing.
+            </p>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Structure / Module</th>
+                  <th>Syntax Example</th>
+                  <th>Key Behaviour</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Tuple</td>
+                  <td><code>("food", "rent")</code></td>
+                  <td>Ordered, immutable (cannot be modified)</td>
+                </tr>
+                <tr>
+                  <td>Dictionary</td>
+                  <td><code>{"food": 0}</code></td>
+                  <td>Key → value lookup; check keys with <code>in</code></td>
+                </tr>
+                <tr>
+                  <td><code>math</code></td>
+                  <td><code>math.sqrt(16)</code></td>
+                  <td>Mathematical functions (<code>4.0</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>random</code></td>
+                  <td><code>random.randint(1, 6)</code></td>
+                  <td>Inclusive random integer or <code>choice()</code></td>
+                </tr>
+                <tr>
+                  <td><code>statistics</code></td>
+                  <td><code>statistics.mean(xs)</code></td>
+                  <td><code>mean()</code> and <code>median()</code></td>
+                </tr>
+                <tr>
+                  <td><code>datetime</code></td>
+                  <td><code>datetime.date.today()</code></td>
+                  <td>Current calendar date and time</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Practice Activity 3.3: Interactive File Modes Lab (modes.py) -->
+        <div class="check-card">
+          <div class="check-header">
+            <div>
+              <span class="label">Practice Activity 3.3 · File Mode Simulator &amp; Check</span>
+              <div class="subhead">Step through modes.py and verify "w", "a", and "r"</div>
+            </div>
+            <span class="tag" id="status-p3_file_sim">0 / 4 Answered</span>
+          </div>
+          <div class="split-asymmetric">
+            <div class="layer">
+              <span class="label">Interactive Buffer · notes.txt</span>
+              <p class="prose" style="margin-top: var(--space-xs);">Click each step in <code>modes.py</code> in order to observe how <code>"w"</code> and <code>"a"</code> transform <code>notes.txt</code>:</p>
+              <div class="btn-row" style="margin-top: var(--space-md);">
+                <button type="button" class="choice-btn" id="mode-step-1" onclick="runFileModeStep(1)">1. open("w") + "A\n"</button>
+                <button type="button" class="choice-btn" id="mode-step-2" onclick="runFileModeStep(2)">2. open("a") + "B\n"</button>
+                <button type="button" class="choice-btn" id="mode-step-3" onclick="runFileModeStep(3)">3. open("w") + "C\n"</button>
+                <button type="button" class="choice-btn" id="mode-step-4" onclick="runFileModeStep(4)">4. open("r") + read()</button>
+              </div>
+              <div class="code-panel" style="margin-top: var(--space-md);">
+                <div class="code-header"><span>notes.txt Contents</span><span id="file-mode-op">Ready</span></div>
+                <div class="code-output" id="file-mode-buffer" aria-live="polite">(empty — run step 1 to begin)</div>
+              </div>
+            </div>
+
+            <div class="card-grid" id="p3-file-grid"></div>
+          </div>
+        </div>
+
+        <!-- Check 3.4: Tuples, Dictionaries, Records & Modules -->
+        <div class="check-card">
+          <div class="check-header">
+            <div>
+              <span class="label">Concept Check 3.4 · Data Structures, Records &amp; Exceptions</span>
+              <div class="subhead">Confirm mastery of Week 5–6 Python tools</div>
+            </div>
+            <span class="tag" id="status-p3_dict_lib">0 / 3 Answered</span>
+          </div>
+          <div class="card-grid" id="p3-dict-grid"></div>
+        </div>
+      </section>
+
+      <div class="page-footer-nav">
+        <button type="button" class="btn btn-secondary" onclick="goToPage(2)">← Previous: Page 02 — Flowcharts, Loops &amp; Functions</button>
+        <button type="button" class="btn btn-primary" onclick="goToPage(4)">Next: Page 04 — Testing, Debugging &amp; Optimisation →</button>
+      </div>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 4: WEEK 7 / CHAPTER 7                                          -->
+    <!-- =================================================================== -->
+    <article class="study-page" id="page-4" aria-label="Page 4: Testing, Debugging and Optimisation">
+      <div class="page-hero">
+        <span class="label">Page 04 of 04 · Week 7 / Chapter 7 · Quiz 4 Prep</span>
+        <h2 class="headline-display"><strong>Testing</strong>, Systematic <strong>Debugging</strong>, and Code <strong>Optimisation</strong></h2>
+        <p class="prose">
+          Writing code that runs once on happy inputs is only half the job. Professional software engineering follows a disciplined cycle — Write → Test → Identify → Fix → Repeat — until every test case passes. Debugging is a structured method using trace tables, targeted print checks, and IDE breakpoints rather than random guesswork.
+        </p>
+      </div>
+
+      <!-- Section 4.1: Error Types & Testing Strategies -->
+      <section class="content-section">
+        <h3 class="section-title">Three <strong>Error Types</strong> and <strong>Black-Box vs White-Box</strong> Testing</h3>
+        <div class="split-even">
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Error Type</th>
+                  <th>When Detected</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Syntax Error</strong></td>
+                  <td>Before execution starts</td>
+                  <td>Missing colon, unmatched quote, <code>Print("Hi")</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Runtime Error</strong></td>
+                  <td>During execution (crash)</td>
+                  <td><code>10 / 0</code>, <code>FileNotFoundError</code>, <code>int("abc")</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Logic Error</strong></td>
+                  <td>Runs cleanly, wrong output</td>
+                  <td><code>largest.py</code> printing <code>a</code> in both branches; off-by-one loop</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="layer">
+            <span class="label">Black-Box vs White-Box Testing</span>
+            <p class="prose" style="margin-top: var(--space-sm);">
+              <strong>Black-box testing</strong> tests inputs against expected outputs from the specification without looking inside the source code — ideal for checking user requirements and valid/invalid ranges.
+            </p>
+            <p class="prose">
+              <strong>White-box testing</strong> examines the internal structure of the code so that every branch (<code>if</code>, <code>elif</code>, <code>else</code>) and loop path is exercised at least once.
+            </p>
+          </div>
+        </div>
+
+        <!-- Check 4.1: Error Classifier -->
+        <div class="check-card">
+          <div class="check-header">
+            <div>
+              <span class="label">Concept Check 4.1 · Classify the Bug</span>
+              <div class="subhead">Identify whether each defect is a Syntax, Runtime, or Logic error</div>
+            </div>
+            <span class="tag" id="status-p4_error_types">0 / 4 Answered</span>
+          </div>
+          <div class="card-grid" id="p4-error-grid"></div>
+        </div>
+      </section>
+
+      <!-- Section 4.2: Test Data Categories & Interactive Test Plan Lab -->
+      <section class="content-section">
+        <h3 class="section-title"><strong>Normal</strong>, <strong>Boundary</strong>, and <strong>Invalid</strong> Test Data</h3>
+        <p class="prose">
+          A thorough test plan validates how a program handles three distinct categories of input. Consider an age validation rule accepting integers from <code>0</code> to <code>120</code> inclusive: <strong>Normal</strong> data checks typical inputs inside the range (such as <code>25</code>); <strong>Boundary</strong> data tests the exact edges just inside and just outside the limits (<code>0</code>, <code>120</code> accepted; <code>-1</code>, <code>121</code> rejected); and <strong>Invalid</strong> data sends wrong types or malformed values (<code>"abc"</code>) to verify graceful rejection without crashing.
+        </p>
+
+        <!-- Practice Activity 4.2: Interactive Age 0-120 Test Plan Lab -->
+        <div class="check-card">
+          <div class="check-header">
+            <div>
+              <span class="label">Practice Activity 4.2 · Age (0–120) Test Plan Simulator</span>
+              <div class="subhead">Execute test inputs and classify test data scenarios</div>
+            </div>
+            <span class="tag" id="status-p4_test_lab">0 / 3 Answered</span>
+          </div>
+          <div class="split-asymmetric">
+            <div class="layer">
+              <span class="label">Live Test Runner · validate_age(raw)</span>
+              <div class="form-row" style="margin-top: var(--space-md);">
+                <div class="field">
+                  <label for="test-age-input">Test Input (try 25, 0, 120, -1, 121, abc)</label>
+                  <input class="input" type="text" id="test-age-input" value="25">
+                </div>
+                <button type="button" class="btn btn-primary" onclick="runAgeTest()">Run Test Case</button>
+              </div>
+              <div class="btn-row" style="margin-top: var(--space-sm);">
+                <button type="button" class="choice-btn" onclick="presetAgeTest('25')">25</button>
+                <button type="button" class="choice-btn" onclick="presetAgeTest('0')">0</button>
+                <button type="button" class="choice-btn" onclick="presetAgeTest('120')">120</button>
+                <button type="button" class="choice-btn" onclick="presetAgeTest('-1')">-1</button>
+                <button type="button" class="choice-btn" onclick="presetAgeTest('121')">121</button>
+                <button type="button" class="choice-btn" onclick="presetAgeTest('abc')">"abc"</button>
+              </div>
+              <div class="notice" id="age-test-result" style="margin-top: var(--space-md);" aria-live="polite"></div>
+            </div>
+
+            <div class="card-grid" id="p4-testdata-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4.3: Breakpoints, Watch Variables & Optimisation -->
+      <section class="content-section">
+        <h3 class="section-title"><strong>IDE Breakpoints</strong> and Code <strong>Optimisation</strong></h3>
+        <div class="split-asymmetric">
+          <div>
+            <p class="prose">
+              In Week 7 (Heathcote Ch 57 &amp; Ch 59), breakpoints replace guesswork. Placing a <strong>breakpoint</strong> on line 4 of a summation loop pauses execution right before <code>total = total + i</code> executes, allowing you to use <strong>Step Over</strong> to run one line at a time and inspect live values in the <strong>Watch / Variables</strong> panel.
+            </p>
+            <p class="prose">
+              Once all tests pass, <strong>optimisation</strong> improves clarity and efficiency without altering correct behaviour: iterate directly over elements (<code>for num in numbers:</code> rather than indexing with <code>range(len(numbers))</code>), extract repeated logic into functions, remove redundant loops, and simplify nested conditions. In nested loops like <code>steps.py</code> (two <code>range(5)</code> loops), the inner body executes <code>5 × 5 = 25</code> times — a critical clue for efficiency.
+            </p>
+          </div>
+
+          <!-- Practice Activity 4.3: Interactive Breakpoint Debugger -->
+          <div class="check-card">
+            <div class="check-header">
+              <div>
+                <span class="label">Practice Activity 4.3 · Step-by-Step Breakpoint Debugger</span>
+                <div class="subhead">Step through Week 7 summation loop and watch i &amp; total</div>
+              </div>
+              <span class="tag" id="status-p4_debugger">Interactive</span>
+            </div>
+            <div class="code-panel">
+              <div class="code-header">
+                <span>breakpoint_demo.py</span>
+                <span id="dbg-status-label">Paused at Line 1</span>
+              </div>
+              <pre class="code-body" id="dbg-code-view"></pre>
+              <div class="code-output" id="dbg-watch-panel" aria-live="polite">Watch → i: undefined | total: undefined | Output: (none)</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="stepDebugger()">Step Over (Next Line)</button>
+              <button type="button" class="btn btn-secondary" onclick="resetDebugger()">Reset Debugger</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Check 4.4: Optimisation & Testing Synthesis -->
+        <div class="check-card">
+          <div class="check-header">
+            <div>
+              <span class="label">Concept Check 4.4 · Testing, Debugging &amp; Optimisation</span>
+              <div class="subhead">Final synthesis check for Week 7 / Chapter 7</div>
+            </div>
+            <span class="tag" id="status-p4_opt_check">0 / 3 Answered</span>
+          </div>
+          <div class="card-grid" id="p4-opt-grid"></div>
+        </div>
+
+        <details class="inline-drawer">
+          <summary>
+            <span>Course Reading &amp; Portfolio Reference (Weeks 1–7)</span>
+            <span class="label">Expand Index</span>
+          </summary>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Week</th>
+                  <th>Topic Area</th>
+                  <th>Core Reading</th>
+                  <th>Assessment Link</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Intro to CS, Python &amp; IDE</td><td>Heathcote Ch 10, 53, 57</td><td>Foundation</td></tr>
+                <tr><td>2</td><td>Good Practice, I/O &amp; Selection</td><td>Heathcote Ch 53 &amp; 54</td><td>Quiz 1</td></tr>
+                <tr><td>3</td><td>Flowcharts, Pseudocode &amp; Trace Tables</td><td>Heathcote Ch 12 &amp; 50</td><td>Quiz 2</td></tr>
+                <tr><td>4</td><td>Iteration, Lists &amp; Functions</td><td>Heathcote Ch 33, 55, 56</td><td>Portfolio Task A</td></tr>
+                <tr><td>5</td><td>IPO, Decomposition &amp; Abstraction</td><td>Heathcote Ch 47–52</td><td>Quiz 3</td></tr>
+                <tr><td>6</td><td>File Handling &amp; Libraries</td><td>Heathcote Ch 33, 48; Python Ch 9, 12</td><td>Portfolio Task B</td></tr>
+                <tr><td>7</td><td>Testing, Debugging &amp; Optimisation</td><td>Heathcote Ch 57 &amp; 59; Appendix A</td><td>Quiz 4</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <div class="page-footer-nav">
+        <button type="button" class="btn btn-secondary" onclick="goToPage(3)">← Previous: Page 03 — Decomposition &amp; File Handling</button>
+        <button type="button" class="btn btn-primary" onclick="goToPage(1)">Return to Page 01 Overview</button>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>Source basis: IFYCO002 Computer Science Module Handbook &amp; Week 1–7 Lecture Materials; Heathcote (2016) OCR AS and A Level Computer Science; Wentworth et al. (2012) How to Think Like a Computer Scientist.</span>
+    <span class="label" id="save-indicator">Progress saved automatically</span>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const CHECK_BANK = {
+      p1_algo_classify: [
+        {
+          id: `algo_1`,
+          prompt: `A step-by-step recipe for making plov`,
+          options: [`Algorithm`, `Not an Algorithm`],
+          answer: `Algorithm`,
+          why: `It provides a clear, ordered sequence of steps that leads to a result.`
+        },
+        {
+          id: `algo_2`,
+          prompt: `A photo of your friend`,
+          options: [`Algorithm`, `Not an Algorithm`],
+          answer: `Not an Algorithm`,
+          why: `A photograph is stored image data, not a step-by-step instruction sequence.`
+        },
+        {
+          id: `algo_3`,
+          prompt: `Turn-by-turn directions to the library`,
+          options: [`Algorithm`, `Not an Algorithm`],
+          answer: `Algorithm`,
+          why: `Directions give precise steps from a start point to a destination.`
+        },
+        {
+          id: `algo_4`,
+          prompt: `The rules of noughts and crosses`,
+          options: [`Algorithm`, `Not an Algorithm`],
+          answer: `Algorithm`,
+          why: `Well-defined rules specify legal moves and how a winner is determined.`
+        }
+      ],
+      p1_type_classify: [
+        {
+          id: `type_1`,
+          prompt: `3.14`,
+          options: [`int`, `float`, `str`, `bool`],
+          answer: `float`,
+          why: `Numbers containing a decimal point are floating-point numbers (float).`
+        },
+        {
+          id: `type_2`,
+          prompt: `"3.14"`,
+          options: [`int`, `float`, `str`, `bool`],
+          answer: `str`,
+          why: `Anything wrapped in quotation marks is text (str), even if it looks like a number.`
+        },
+        {
+          id: `type_3`,
+          prompt: `False`,
+          options: [`int`, `float`, `str`, `bool`],
+          answer: `bool`,
+          why: `True and False (unquoted, capitalised) are Boolean values (bool).`
+        },
+        {
+          id: `type_4`,
+          prompt: `-7`,
+          options: [`int`, `float`, `str`, `bool`],
+          answer: `int`,
+          why: `Positive or negative whole numbers without decimals are integers (int).`
+        }
+      ],
+      p1_logic_sim: [
+        {
+          id: `logic_1`,
+          prompt: `What is the result of "5" == 5 in Python?`,
+          options: [`True`, `False`],
+          answer: `False`,
+          why: `A string "5" and an integer 5 are different types, so == evaluates to False (whereas 5 == 5.0 is True).`
+        },
+        {
+          id: `logic_2`,
+          prompt: `Why must we wrap input() in int() before adding 1 to an age?`,
+          options: [`input() always returns a string`, `int() prints faster`],
+          answer: `input() always returns a string`,
+          why: `Python cannot add an integer to a string; int() converts typed digits into a whole number.`
+        },
+        {
+          id: `logic_3`,
+          prompt: `Which expression evaluates to True when age = 20 and has_ticket = False?`,
+          options: [`age >= 18 and has_ticket`, `age >= 18 or has_ticket`],
+          answer: `age >= 18 or has_ticket`,
+          why: `With "or", only one condition needs to be True; "and" requires both to be True.`
+        }
+      ],
+      p2_symbol_match: [
+        {
+          id: `sym_1`,
+          prompt: `Ask the user for their age`,
+          options: [`Oval`, `Parallelogram`, `Rectangle`, `Diamond`],
+          answer: `Parallelogram`,
+          why: `Input and output steps always use a parallelogram.`
+        },
+        {
+          id: `sym_2`,
+          prompt: `Is age over 17?`,
+          options: [`Oval`, `Parallelogram`, `Rectangle`, `Diamond`],
+          answer: `Diamond`,
+          why: `A decision with Yes/No branches uses a diamond.`
+        },
+        {
+          id: `sym_3`,
+          prompt: `total = total + 1`,
+          options: [`Oval`, `Parallelogram`, `Rectangle`, `Diamond`],
+          answer: `Rectangle`,
+          why: `Calculations and assignments are process steps inside a rectangle.`
+        },
+        {
+          id: `sym_4`,
+          prompt: `Start`,
+          options: [`Oval`, `Parallelogram`, `Rectangle`, `Diamond`],
+          answer: `Oval`,
+          why: `Every flowchart begins and ends with an oval terminator.`
+        }
+      ],
+      p2_loop_picker: [
+        {
+          id: `loop_1`,
+          prompt: `Print the numbers 1 to 10`,
+          options: [`for loop`, `while loop`],
+          answer: `for loop`,
+          why: `The repetition count (10 times) is known in advance — ideal for range(1, 11).`
+        },
+        {
+          id: `loop_2`,
+          prompt: `Ask until the input is valid`,
+          options: [`for loop`, `while loop`],
+          answer: `while loop`,
+          why: `You do not know how many invalid attempts a user might enter.`
+        },
+        {
+          id: `loop_3`,
+          prompt: `Visit every item in a list`,
+          options: [`for loop`, `while loop`],
+          answer: `for loop`,
+          why: `A for item in items loop visits each element cleanly without managing an index.`
+        },
+        {
+          id: `loop_4`,
+          prompt: `Play a game until lives reach 0`,
+          options: [`for loop`, `while loop`],
+          answer: `while loop`,
+          why: `The game continues based on a changing condition (while lives > 0).`
+        }
+      ],
+      p2_func_check: [
+        {
+          id: `fn_1`,
+          prompt: `What sequence does list(range(1, 6, 2)) produce?`,
+          options: [`[1, 3, 5]`, `[1, 2, 3, 4, 5]`],
+          answer: `[1, 3, 5]`,
+          why: `It starts at 1, steps by 2, and stops before 6.`
+        },
+        {
+          id: `fn_2`,
+          prompt: `In def greet_person(name): called with greet_person("Ali"), what is "Ali"?`,
+          options: [`Parameter`, `Argument`],
+          answer: `Argument`,
+          why: `name in the definition is the parameter; "Ali" passed in the call is the argument.`
+        },
+        {
+          id: `fn_3`,
+          prompt: `In scope.py, global score = 10 and add_bonus() sets local score = 50. What prints outside?`,
+          options: [`10`, `50`],
+          answer: `10`,
+          why: `Assigning score = 50 inside a function creates a local variable; the outside score stays 10.`
+        }
+      ],
+      p3_ipo_explorer: [
+        {
+          id: `dec_1`,
+          prompt: `Splitting a game into menu, play, and scores`,
+          options: [`Decompose`, `Abstract`],
+          answer: `Decompose`,
+          why: `You are dividing one large problem into smaller functional sub-problems.`
+        },
+        {
+          id: `dec_2`,
+          prompt: `Drawing a metro map without trees or street curves`,
+          options: [`Decompose`, `Abstract`],
+          answer: `Abstract`,
+          why: `You are hiding irrelevant real-world detail while keeping essential connections.`
+        },
+        {
+          id: `dec_3`,
+          prompt: `Calling print() without seeing its internal source code`,
+          options: [`Decompose`, `Abstract`],
+          answer: `Abstract`,
+          why: `The caller relies on the function's interface while implementation details stay hidden.`
+        },
+        {
+          id: `dec_4`,
+          prompt: `Planning an essay as intro, body, and conclusion`,
+          options: [`Decompose`, `Abstract`],
+          answer: `Decompose`,
+          why: `Breaking a large piece of work into structured sections is decomposition.`
+        }
+      ],
+      p3_ct_match: [
+        {
+          id: `ct_1`,
+          prompt: `Solving a maze by retreating from dead ends to try another path`,
+          options: [`Backtracking`, `Heuristics`, `Data mining`, `Visualisation`],
+          answer: `Backtracking`,
+          why: `Backtracking abandons a dead end and steps back to the previous decision point.`
+        },
+        {
+          id: `ct_2`,
+          prompt: `A sat-nav picking a "good-enough" fast route quickly`,
+          options: [`Backtracking`, `Heuristics`, `Data mining`, `Visualisation`],
+          answer: `Heuristics`,
+          why: `Heuristics find practical, fast solutions when testing every possible route is too slow.`
+        },
+        {
+          id: `ct_3`,
+          prompt: `A supermarket studying loyalty-card records for buying patterns`,
+          options: [`Backtracking`, `Heuristics`, `Data mining`, `Visualisation`],
+          answer: `Data mining`,
+          why: `Data mining discovers hidden trends across large datasets.`
+        },
+        {
+          id: `ct_4`,
+          prompt: `A colour-coded weather map showing rainfall intensity`,
+          options: [`Backtracking`, `Heuristics`, `Data mining`, `Visualisation`],
+          answer: `Visualisation`,
+          why: `Visualisation turns raw numerical data into human-readable graphics.`
+        }
+      ],
+      p3_file_sim: [
+        {
+          id: `fm_1`,
+          prompt: `Add a new score without losing older saved scores`,
+          options: [`"w"`, `"a"`, `"r"`],
+          answer: `"a"`,
+          why: `Append mode ("a") writes new lines at the end while preserving existing records.`
+        },
+        {
+          id: `fm_2`,
+          prompt: `Show all currently saved scores`,
+          options: [`"w"`, `"a"`, `"r"`],
+          answer: `"r"`,
+          why: `Read mode ("r") opens the file to read its contents without modifying it.`
+        },
+        {
+          id: `fm_3`,
+          prompt: `Start a completely fresh file every time`,
+          options: [`"w"`, `"a"`, `"r"`],
+          answer: `"w"`,
+          why: `Write mode ("w") overwrites any previous contents and starts empty.`
+        },
+        {
+          id: `fm_4`,
+          prompt: `What happens if you open a missing file using "r"?`,
+          options: [`Creates empty file`, `FileNotFoundError`],
+          answer: `FileNotFoundError`,
+          why: `Read mode requires the file to exist already; otherwise Python raises FileNotFoundError.`
+        }
+      ],
+      p3_dict_lib: [
+        {
+          id: `dl_1`,
+          prompt: `Which collection is best for storing category totals like "food" -> 4500?`,
+          options: [`Tuple`, `Dictionary`],
+          answer: `Dictionary`,
+          why: `A dictionary maps keys to mutable values, while a tuple is fixed and cannot be updated.`
+        },
+        {
+          id: `dl_2`,
+          prompt: `In record.py, what does "Dana,85\\n".strip().split(",") return?`,
+          options: [`["Dana", "85"]`, `["Dana", 85]`],
+          answer: `["Dana", "85"]`,
+          why: `split(",") separates text into string tokens; you still need int(parts[1]) for maths.`
+        },
+        {
+          id: `dl_3`,
+          prompt: `Why does average(marks) check if len(marks) == 0 before dividing?`,
+          options: [`Precondition prevents ZeroDivisionError`, `Faster file append`],
+          answer: `Precondition prevents ZeroDivisionError`,
+          why: `Checking preconditions (Ch 48) protects against dividing by zero on an empty list.`
+        }
+      ],
+      p4_error_types: [
+        {
+          id: `err_1`,
+          prompt: `Forgetting a closing bracket: print("Ready?"`,
+          options: [`Syntax Error`, `Runtime Error`, `Logic Error`],
+          answer: `Syntax Error`,
+          why: `Broken Python grammar prevents the interpreter from parsing the program.`
+        },
+        {
+          id: `err_2`,
+          prompt: `Executing print(10 / 0) inside interpreter.py`,
+          options: [`Syntax Error`, `Runtime Error`, `Logic Error`],
+          answer: `Runtime Error`,
+          why: `The syntax is valid, so execution begins and crashes at line 2 with ZeroDivisionError.`
+        },
+        {
+          id: `err_3`,
+          prompt: `largest.py prints a in both the if and else branches`,
+          options: [`Syntax Error`, `Runtime Error`, `Logic Error`],
+          answer: `Logic Error`,
+          why: `The program runs without crashing, but outputs the wrong answer whenever b > a.`
+        },
+        {
+          id: `err_4`,
+          prompt: `Using range(10) expecting numbers 1 through 10`,
+          options: [`Syntax Error`, `Runtime Error`, `Logic Error`],
+          answer: `Logic Error`,
+          why: `Off-by-one loops run cleanly yet compute over 0–9 instead of 1–10.`
+        }
+      ],
+      p4_test_lab: [
+        {
+          id: `td_1`,
+          prompt: `For valid age 0–120, which values test Boundary acceptance?`,
+          options: [`0 and 120`, `25 and 60`],
+          answer: `0 and 120`,
+          why: `0 and 120 sit directly on the minimum and maximum accepted limits.`
+        },
+        {
+          id: `td_2`,
+          prompt: `For valid age 0–120, what category is "abc"?`,
+          options: [`Boundary`, `Invalid`],
+          answer: `Invalid`,
+          why: `"abc" is the wrong data type and must be rejected cleanly with a message.`
+        },
+        {
+          id: `td_3`,
+          prompt: `Testing user requirements via inputs/outputs without inspecting code is:`,
+          options: [`Black-box testing`, `White-box testing`],
+          answer: `Black-box testing`,
+          why: `Black-box testing evaluates behaviour against the spec regardless of internal code.`
+        }
+      ],
+      p4_opt_check: [
+        {
+          id: `opt_1`,
+          prompt: `Why is "for num in numbers:" preferred over "for i in range(len(numbers)):"?`,
+          options: [`Simpler, more Pythonic and readable`, `Runs only once`],
+          answer: `Simpler, more Pythonic and readable`,
+          why: `Direct iteration avoids manual indexing and makes code cleaner and easier to maintain.`
+        },
+        {
+          id: `opt_2`,
+          prompt: `In steps.py (nested range(5) inside range(5)), what does count equal at the end?`,
+          options: [`10`, `25`],
+          answer: `25`,
+          why: `Each of the 5 outer iterations runs all 5 inner iterations (5 × 5 = 25).`
+        },
+        {
+          id: `opt_3`,
+          prompt: `What is the best first response when a program gives the wrong answer?`,
+          options: [`Hand-trace or set a breakpoint`, `Change operators at random`],
+          answer: `Hand-trace or set a breakpoint`,
+          why: `Systematic debugging isolates the exact line where actual values diverge from expectations.`
+        }
+      ]
+    };
+
+    const ERRORS_PY_ITEMS = [
+      {
+        id: `e1`,
+        line: 1,
+        buggy: `Print("Hello")`,
+        options: [
+          { label: `print("Hello")`, correct: true },
+          { label: `Print('Hello')`, correct: false }
+        ],
+        reason: `Python is case-sensitive: built-in print() must be lowercase.`
+      },
+      {
+        id: `e2`,
+        line: 2,
+        buggy: `print("Welcome)`,
+        options: [
+          { label: `print("Welcome")`, correct: true },
+          { label: `print(Welcome)`, correct: false }
+        ],
+        reason: `Every opening quote must have a matching closing quote.`
+      },
+      {
+        id: `e3`,
+        line: 3,
+        buggy: `print("Ready?"`,
+        options: [
+          { label: `print("Ready?")`, correct: true },
+          { label: `print "Ready?"`, correct: false }
+        ],
+        reason: `Every opening parenthesis ( requires a closing parenthesis ).`
+      },
+      {
+        id: `e4`,
+        line: 4,
+        buggy: `  print("All good")`,
+        options: [
+          { label: `print("All good")`, correct: true },
+          { label: `    print("All good")`, correct: false }
+        ],
+        reason: `Unexpected leading spaces cause an IndentationError outside a block.`
+      }
+    ];
+
+    const CHART_NODES = {
+      setup: {
+        title: `Setup → load_questions()`,
+        body: `Input: questions text file. Process: open with "r", strip and split each record into question/answer pairs, handle FileNotFoundError. Output: structured list ready for Play.`
+      },
+      play: {
+        title: `Play → ask_q() & check_ans()`,
+        body: `Input: user answer string. Process: loop over questions, compare normalised input (.strip().lower()) against expected answer, increment score. Output: immediate feedback per question.`
+      },
+      finish: {
+        title: `Finish → show_score()`,
+        body: `Input: final score and question count. Process: calculate percentage (precondition: count > 0), append score record with "a". Output: formatted summary report.`
+      },
+      budget: {
+        title: `Household Budget Tracker IPO (Week 5)`,
+        body: `Input: month name, category + amount, "done" sentinel. Process: validate category against tuple, update dictionary totals, compute percentages. Output: category breakdown, top spend, grand total.`
+      }
+    };
+
+    const DBG_TRACE = [
+      { line: 1, i: `—`, total: `0`, out: `(none)`, desc: `Line 1 sets total = 0.` },
+      { line: 2, i: `1`, total: `0`, out: `(none)`, desc: `Line 2 starts loop: i takes 1 from range(1, 4).` },
+      { line: 4, i: `1`, total: `1`, out: `(none)`, desc: `Breakpoint on Line 4: total becomes 0 + 1 = 1.` },
+      { line: 2, i: `2`, total: `1`, out: `(none)`, desc: `Line 2 advances loop: i becomes 2.` },
+      { line: 4, i: `2`, total: `3`, out: `(none)`, desc: `Breakpoint on Line 4: total becomes 1 + 2 = 3.` },
+      { line: 2, i: `3`, total: `3`, out: `(none)`, desc: `Line 2 advances loop: i becomes 3.` },
+      { line: 4, i: `3`, total: `6`, out: `(none)`, desc: `Breakpoint on Line 4: total becomes 3 + 3 = 6.` },
+      { line: 5, i: `3`, total: `6`, out: `6`, desc: `Loop ends (4 excluded). Line 5 prints 6.` }
+    ];
+
+    const DBG_LINES = [
+      `total = 0`,
+      `for i in range(1, 4):`,
+      `    # breakpoint here`,
+      `    total = total + i`,
+      `print(total)`
+    ];
+
+    let appState = {
+      currentPage: 1,
+      answers: {},
+      errorSelections: {},
+      errorsVerified: false,
+      traceInputs: { s1: ``, s2: ``, s3: ``, s4: `` },
+      traceScore: 0,
+      fileStepReached: 0,
+      dbgStep: 0
+    };
+
+    function renderCheckGroup(groupKey, containerId) {
+      const container = document.getElementById(containerId);
+      const items = CHECK_BANK[groupKey];
+      if (!container || !items) return;
+
+      container.innerHTML = items.map(function(item) {
+        const chosen = appState.answers[item.id];
+        const isAnswered = typeof chosen === `string` && chosen.length > 0;
+        const isCorrect = chosen === item.answer;
+
+        const buttonsHtml = item.options.map(function(opt, optIdx) {
+          let cls = `choice-btn`;
+          if (isAnswered) {
+            if (opt === chosen) {
+              cls += isCorrect ? ` is-correct` : ` is-wrong`;
+            } else if (opt === item.answer && !isCorrect) {
+              cls += ` is-selected`;
+            }
+          }
+          return `<button type="button" class="${cls}" onclick="answerCheck('${groupKey}', '${item.id}', ${optIdx}, '${containerId}')">${escapeHtml(opt)}</button>`;
+        }).join(``);
+
+        const fbClass = isAnswered
+          ? (isCorrect ? `feedback-line is-visible is-ok` : `feedback-line is-visible is-bad`)
+          : `feedback-line`;
+        const fbText = isAnswered
+          ? (isCorrect ? `Correct — ${item.why}` : `Not quite — ${item.why}`)
+          : ``;
+
+        return `
+          <div class="check-item">
+            <div class="check-question">${escapeHtml(item.prompt)}</div>
+            <div class="choice-group">${buttonsHtml}</div>
+            <div class="${fbClass}">${escapeHtml(fbText)}</div>
+          </div>
+        `;
+      }).join(``);
+
+      updateGroupStatus(groupKey);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function answerCheck(groupKey, itemId, optIdx, containerId) {
+      const items = CHECK_BANK[groupKey];
+      if (!items) return;
+      const found = items.find(function(it) { return it.id === itemId; });
+      if (!found || typeof found.options[optIdx] !== `string`) return;
+      appState.answers[itemId] = found.options[optIdx];
+      renderCheckGroup(groupKey, containerId);
+      updateMasteryProgress();
+      persistState();
+    }
+
+    function updateGroupStatus(groupKey) {
+      const items = CHECK_BANK[groupKey];
+      const badge = document.getElementById(`status-${groupKey}`);
+      if (!items || !badge) return;
+      let correctCount = 0;
+      items.forEach(function(it) {
+        if (appState.answers[it.id] === it.answer) correctCount++;
+      });
+      badge.textContent = `${correctCount} / ${items.length} Correct`;
+      if (correctCount === items.length) {
+        badge.classList.add(`tag-done`);
+      } else {
+        badge.classList.remove(`tag-done`);
+      }
+    }
+
+    function renderErrorsActivity() {
+      const list = document.getElementById(`p1-errors-list`);
+      if (!list) return;
+
+      list.innerHTML = ERRORS_PY_ITEMS.map(function(item) {
+        const picked = appState.errorSelections[item.id];
+        const btns = item.options.map(function(opt, idx) {
+          let cls = `choice-btn`;
+          if (picked === idx) {
+            cls += appState.errorsVerified ? (opt.correct ? ` is-correct` : ` is-wrong`) : ` is-selected`;
+          }
+          return `<button type="button" class="${cls}" onclick="pickErrorFix('${item.id}', ${idx})">${escapeHtml(opt.label)}</button>`;
+        }).join(``);
+        return `
+          <div class="interactive-code-row">
+            <span class="label">Line ${item.line}</span>
+            <code>${escapeHtml(item.buggy)}</code>
+            <div class="choice-group">${btns}</div>
+          </div>
+        `;
+      }).join(``);
+
+      updateErrorsBadge();
+    }
+
+    function pickErrorFix(errId, optIdx) {
+      appState.errorSelections[errId] = optIdx;
+      appState.errorsVerified = false;
+      renderErrorsActivity();
+      persistState();
+    }
+
+    function runErrorsCheck() {
+      appState.errorsVerified = true;
+      let fixed = 0;
+      const notes = [];
+      ERRORS_PY_ITEMS.forEach(function(item) {
+        const idx = appState.errorSelections[item.id];
+        if (typeof idx === `number` && item.options[idx] && item.options[idx].correct) {
+          fixed++;
+        } else {
+          notes.push(`Line ${item.line}: ${item.reason}`);
+        }
+      });
+      renderErrorsActivity();
+      const out = document.getElementById(`p1-errors-output`);
+      if (out) {
+        out.className = fixed === 4 ? `feedback-line is-visible is-ok` : `feedback-line is-visible is-bad`;
+        out.textContent = fixed === 4
+          ? `All 4 lines repaired cleanly! Output: Hello / Welcome / Ready? / All good`
+          : `${fixed} / 4 lines fixed. Check: ${notes.join(` `)}`;
+      }
+      updateMasteryProgress();
+      persistState();
+    }
+
+    function updateErrorsBadge() {
+      const badge = document.getElementById(`status-p1_errors_fix`);
+      if (!badge) return;
+      let fixed = 0;
+      if (appState.errorsVerified) {
+        ERRORS_PY_ITEMS.forEach(function(item) {
+          const idx = appState.errorSelections[item.id];
+          if (typeof idx === `number` && item.options[idx] && item.options[idx].correct) fixed++;
+        });
+      }
+      badge.textContent = `${fixed} / 4 Fixed`;
+      if (fixed === 4) badge.classList.add(`tag-done`);
+      else badge.classList.remove(`tag-done`);
+    }
+
+    function updateSelectionSim() {
+      const tempEl = document.getElementById(`sim-temp`);
+      const markEl = document.getElementById(`sim-mark`);
+      const attEl = document.getElementById(`sim-att`);
+      const out = document.getElementById(`sim-selection-result`);
+      if (!tempEl || !markEl || !attEl || !out) return;
+
+      const t = Number(tempEl.value);
+      const m = Number(markEl.value);
+      const a = Number(attEl.value);
+
+      let weatherOut = `Cold`;
+      if (t > 30) weatherOut = `Hot`;
+      else if (t > 20) weatherOut = `Warm`;
+
+      let nestedOut = `Fail`;
+      if (m >= 50) {
+        nestedOut = a >= 80 ? `Pass` : `Pass, improve attendance`;
+      }
+
+      out.innerHTML = `<strong>weather.py →</strong> "${weatherOut}" &nbsp;|&nbsp; <strong>nested.py →</strong> "${nestedOut}"`;
+    }
+
+    function updateBooleanSim() {
+      const aEl = document.getElementById(`bool-a`);
+      const bEl = document.getElementById(`bool-b`);
+      const out = document.getElementById(`sim-boolean-result`);
+      if (!aEl || !bEl || !out) return;
+
+      const a = aEl.value === `true`;
+      const b = bEl.value === `true`;
+      out.innerHTML = `<code>A and B</code> = <strong>${a && b}</strong> &nbsp;|&nbsp; <code>A or B</code> = <strong>${a || b}</strong> &nbsp;|&nbsp; <code>not B</code> = <strong>${!b}</strong>`;
+    }
+
+    function verifyTraceTable() {
+      const s1 = document.getElementById(`trace-step-1`);
+      const s2 = document.getElementById(`trace-step-2`);
+      const s3 = document.getElementById(`trace-step-3`);
+      const s4 = document.getElementById(`trace-step-4`);
+      const fb = document.getElementById(`p2-trace-feedback`);
+      if (!s1 || !s2 || !s3 || !s4 || !fb) return;
+
+      appState.traceInputs = {
+        s1: s1.value.trim(),
+        s2: s2.value.trim(),
+        s3: s3.value.trim(),
+        s4: s4.value.trim()
+      };
+
+      const expected = { s1: `4`, s2: `11`, s3: `11`, s4: `11` };
+      let score = 0;
+      if (appState.traceInputs.s1 === expected.s1) score++;
+      if (appState.traceInputs.s2 === expected.s2) score++;
+      if (appState.traceInputs.s3 === expected.s3) score++;
+      if (appState.traceInputs.s4 === expected.s4) score++;
+      appState.traceScore = score;
+
+      const badge = document.getElementById(`status-p2_trace_table`);
+      if (badge) {
+        badge.textContent = `${score} / 4 Verified`;
+        if (score === 4) badge.classList.add(`tag-done`);
+        else badge.classList.remove(`tag-done`);
+      }
+
+      fb.className = score === 4 ? `feedback-line is-visible is-ok` : `feedback-line is-visible is-bad`;
+      fb.textContent = score === 4
+        ? `Exact match! 4 > 3 adds 4 (total=4), 7 > 3 adds 7 (total=11), 1 > 3 is False (total stays 11), and line 5 prints 11.`
+        : `${score} / 4 cells correct. Hint: 1 is NOT greater than 3, so total stays unchanged on iteration 3.`;
+
+      updateMasteryProgress();
+      persistState();
+    }
+
+    function updateRangeExplorer() {
+      const st = document.getElementById(`range-start`);
+      const sp = document.getElementById(`range-stop`);
+      const stepEl = document.getElementById(`range-step`);
+      const out = document.getElementById(`range-explorer-output`);
+      if (!st || !sp || !stepEl || !out) return;
+
+      const start = parseInt(st.value, 10);
+      const stop = parseInt(sp.value, 10);
+      const step = parseInt(stepEl.value, 10);
+
+      if (isNaN(start) || isNaN(stop) || isNaN(step)) {
+        out.textContent = `Enter integers for start, stop, and step.`;
+        return;
+      }
+      if (step === 0) {
+        out.textContent = `ValueError: range() arg 3 (step) must not be zero.`;
+        return;
+      }
+
+      const vals = [];
+      if (step > 0) {
+        for (let i = start; i < stop && vals.length < 24; i += step) vals.push(i);
+      } else {
+        for (let i = start; i > stop && vals.length < 24; i += step) vals.push(i);
+      }
+      out.textContent = vals.length > 0 ? `[${vals.join(`, `)}]` : `[] (empty sequence — stop condition already met)`;
+    }
+
+    function inspectChartNode(nodeKey, btn) {
+      const detail = document.getElementById(`chart-node-detail`);
+      const node = CHART_NODES[nodeKey];
+      if (!detail || !node) return;
+
+      const parent = btn && btn.parentElement;
+      if (parent) {
+        parent.querySelectorAll(`.choice-btn`).forEach(function(b) {
+          b.classList.remove(`is-selected`);
+        });
+      }
+      if (btn) btn.classList.add(`is-selected`);
+
+      detail.innerHTML = `<span class="label">${escapeHtml(node.title)}</span><p>${escapeHtml(node.body)}</p>`;
+    }
+
+    function runFileModeStep(stepNum) {
+      appState.fileStepReached = Math.max(appState.fileStepReached || 0, stepNum);
+      const opEl = document.getElementById(`file-mode-op`);
+      const bufEl = document.getElementById(`file-mode-buffer`);
+      if (!opEl || !bufEl) return;
+
+      for (let i = 1; i <= 4; i++) {
+        const b = document.getElementById(`mode-step-${i}`);
+        if (b) {
+          if (i === stepNum) b.classList.add(`is-selected`);
+          else b.classList.remove(`is-selected`);
+        }
+      }
+
+      if (stepNum === 1) {
+        opEl.textContent = `open("notes.txt", "w")`;
+        bufEl.textContent = `A\\n  (fresh file created)`;
+      } else if (stepNum === 2) {
+        opEl.textContent = `open("notes.txt", "a")`;
+        bufEl.textContent = `A\\nB\\n  ("B" appended to existing content)`;
+      } else if (stepNum === 3) {
+        opEl.textContent = `open("notes.txt", "w")`;
+        bufEl.textContent = `C\\n  ("w" wiped A and B first!)`;
+      } else {
+        opEl.textContent = `open("notes.txt", "r")`;
+        bufEl.textContent = `print(f.read()) → outputs only: C`;
+      }
+      persistState();
+    }
+
+    function presetAgeTest(val) {
+      const input = document.getElementById(`test-age-input`);
+      if (input) {
+        input.value = val;
+        runAgeTest();
+      }
+    }
+
+    function runAgeTest() {
+      const input = document.getElementById(`test-age-input`);
+      const res = document.getElementById(`age-test-result`);
+      if (!input || !res) return;
+
+      const raw = input.value.trim();
+      const parsed = Number(raw);
+      const isInt = raw !== `` && Number.isInteger(parsed);
+
+      if (!isInt) {
+        res.className = `notice notice-error`;
+        res.innerHTML = `<span class="label">Invalid Data · Rejected</span><p>Input <code>${escapeHtml(raw || `(empty)`)}</code> is not an integer. A safe program catches <code>ValueError</code> and asks again.</p>`;
+      } else if (parsed < 0 || parsed > 120) {
+        res.className = `notice notice-warning`;
+        const edge = (parsed === -1 || parsed === 121) ? `Boundary-Rejected` : `Out-of-Range`;
+        res.innerHTML = `<span class="label">${edge} · Rejected</span><p>Integer <code>${parsed}</code> is outside valid bounds 0–120 and is cleanly rejected.</p>`;
+      } else {
+        res.className = `notice notice-positive`;
+        const cat = (parsed === 0 || parsed === 120) ? `Boundary-Accepted` : `Normal`;
+        res.innerHTML = `<span class="label">${cat} · Accepted</span><p>Integer <code>${parsed}</code> passes validation within 0–120 inclusive.</p>`;
+      }
+    }
+
+    function renderDebugger() {
+      const codeEl = document.getElementById(`dbg-code-view`);
+      const watchEl = document.getElementById(`dbg-watch-panel`);
+      const lblEl = document.getElementById(`dbg-status-label`);
+      const badge = document.getElementById(`status-p4_debugger`);
+      if (!codeEl || !watchEl || !lblEl) return;
+
+      const step = DBG_TRACE[appState.dbgStep] || DBG_TRACE[0];
+      codeEl.innerHTML = DBG_LINES.map(function(text, idx) {
+        const lineNum = idx + 1;
+        const hi = lineNum === step.line ? ` is-highlighted` : ``;
+        return `<span class="code-line${hi}"><span class="code-num">${lineNum}</span>${escapeHtml(text)}</span>`;
+      }).join(``);
+
+      lblEl.textContent = `Step ${appState.dbgStep + 1} of ${DBG_TRACE.length} · Line ${step.line}`;
+      watchEl.textContent = `Watch → i: ${step.i} | total: ${step.total} | Output: ${step.out} — ${step.desc}`;
+
+      if (badge) {
+        if (appState.dbgStep >= DBG_TRACE.length - 1) {
+          badge.textContent = `Trace Complete`;
+          badge.classList.add(`tag-done`);
+        } else {
+          badge.textContent = `Step ${appState.dbgStep + 1}/${DBG_TRACE.length}`;
+          badge.classList.remove(`tag-done`);
+        }
+      }
+    }
+
+    function stepDebugger() {
+      if (appState.dbgStep < DBG_TRACE.length - 1) {
+        appState.dbgStep++;
+      } else {
+        appState.dbgStep = 0;
+      }
+      renderDebugger();
+      persistState();
+    }
+
+    function resetDebugger() {
+      appState.dbgStep = 0;
+      renderDebugger();
+      persistState();
+    }
+
+    function isModuleDone(key) {
+      if (key === `p1_errors_fix`) {
+        if (!appState.errorsVerified) return false;
+        return ERRORS_PY_ITEMS.every(function(item) {
+          const idx = appState.errorSelections[item.id];
+          return typeof idx === `number` && item.options[idx] && item.options[idx].correct;
+        });
+      }
+      if (key === `p2_trace_table`) {
+        return appState.traceScore === 4;
+      }
+      const items = CHECK_BANK[key];
+      if (!items) return false;
+      return items.every(function(it) {
+        return appState.answers[it.id] === it.answer;
+      });
+    }
+
+    function updateMasteryProgress() {
+      const pageGroups = {
+        1: [`p1_algo_classify`, `p1_type_classify`, `p1_errors_fix`, `p1_logic_sim`],
+        2: [`p2_symbol_match`, `p2_trace_table`, `p2_loop_picker`, `p2_func_check`],
+        3: [`p3_ipo_explorer`, `p3_ct_match`, `p3_file_sim`, `p3_dict_lib`],
+        4: [`p4_error_types`, `p4_test_lab`, `p4_opt_check`]
+      };
+
+      let totalDone = 0;
+      const totalChecks = 16;
+
+      [1, 2, 3, 4].forEach(function(p) {
+        let pDone = 0;
+        pageGroups[p].forEach(function(g) {
+          if (isModuleDone(g)) pDone++;
+        });
+        if (p === 4 && appState.dbgStep >= DBG_TRACE.length - 1) pDone++;
+        totalDone += pDone;
+
+        const badge = document.getElementById(`badge-page-${p}`);
+        if (badge) {
+          badge.textContent = `${pDone}/4`;
+          if (pDone === 4) badge.classList.add(`tag-done`);
+          else badge.classList.remove(`tag-done`);
+        }
+      });
+
+      const overallEl = document.getElementById(`overall-progress-text`);
+      const pctEl = document.getElementById(`overall-pct-tag`);
+      if (overallEl) overallEl.textContent = `${totalDone} / ${totalChecks} Checks`;
+      if (pctEl) {
+        const pct = Math.round((totalDone / totalChecks) * 100);
+        pctEl.textContent = `${pct}%`;
+        if (pct === 100) pctEl.classList.add(`tag-done`);
+        else pctEl.classList.remove(`tag-done`);
+      }
+    }
+
+    function goToPage(pageNum) {
+      appState.currentPage = pageNum;
+      [1, 2, 3, 4].forEach(function(num) {
+        const sec = document.getElementById(`page-${num}`);
+        const nav = document.getElementById(`nav-page-${num}`);
+        if (sec) {
+          if (num === pageNum) sec.classList.add(`is-active`);
+          else sec.classList.remove(`is-active`);
+        }
+        if (nav) {
+          if (num === pageNum) {
+            nav.classList.add(`is-active`);
+            nav.setAttribute(`aria-current`, `page`);
+          } else {
+            nav.classList.remove(`is-active`);
+            nav.removeAttribute(`aria-current`);
+          }
+        }
+      });
+      window.scrollTo({ top: 0, behavior: `smooth` });
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+
+      appState = {
+        currentPage: appState.currentPage,
+        answers: {},
+        errorSelections: {},
+        errorsVerified: false,
+        traceInputs: { s1: ``, s2: ``, s3: ``, s4: `` },
+        traceScore: 0,
+        fileStepReached: 0,
+        dbgStep: 0
+      };
+
+      const s1 = document.getElementById(`trace-step-1`);
+      const s2 = document.getElementById(`trace-step-2`);
+      const s3 = document.getElementById(`trace-step-3`);
+      const s4 = document.getElementById(`trace-step-4`);
+      if (s1) s1.value = ``;
+      if (s2) s2.value = ``;
+      if (s3) s3.value = ``;
+      if (s4) s4.value = ``;
+      const traceFb = document.getElementById(`p2-trace-feedback`);
+      if (traceFb) { traceFb.className = `feedback-line`; traceFb.textContent = ``; }
+      const traceBadge = document.getElementById(`status-p2_trace_table`);
+      if (traceBadge) { traceBadge.textContent = `0 / 4 Verified`; traceBadge.classList.remove(`tag-done`); }
+      const errOut = document.getElementById(`p1-errors-output`);
+      if (errOut) { errOut.className = `feedback-line`; errOut.textContent = ``; }
+
+      renderAllModules();
+      persistState();
+    }
+
+    function exportStudySummary() {
+      const lines = [
+        `IFYCO002 Computer Science (Weeks 1-7) — Study Summary`,
+        `===================================================`,
+        `Current Page: ${appState.currentPage} of 4`,
+        `Overall Progress: ${document.getElementById(`overall-progress-text`) ? document.getElementById(`overall-progress-text`).textContent : `N/A`}`,
+        ``,
+        `Concept Check Results:`
+      ];
+      Object.keys(CHECK_BANK).forEach(function(k) {
+        const items = CHECK_BANK[k];
+        let ok = 0;
+        items.forEach(function(it) { if (appState.answers[it.id] === it.answer) ok++; });
+        lines.push(`- ${k}: ${ok}/${items.length}`);
+      });
+      lines.push(`- p1_errors_fix: ${isModuleDone(`p1_errors_fix`) ? `Complete` : `Incomplete`}`);
+      lines.push(`- p2_trace_table: ${appState.traceScore}/4`);
+      lines.push(`- p4_debugger: step ${appState.dbgStep + 1}/${DBG_TRACE.length}`);
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `cs-weeks1-7-study-summary.txt`
+        });
+      }
+    }
+
+    function renderAllModules() {
+      renderCheckGroup(`p1_algo_classify`, `p1-algo-grid`);
+      renderCheckGroup(`p1_type_classify`, `p1-type-grid`);
+      renderErrorsActivity();
+      renderCheckGroup(`p1_logic_sim`, `p1-logic-grid`);
+
+      renderCheckGroup(`p2_symbol_match`, `p2-symbol-grid`);
+      renderCheckGroup(`p2_loop_picker`, `p2-loop-grid`);
+      renderCheckGroup(`p2_func_check`, `p2-func-grid`);
+
+      renderCheckGroup(`p3_ipo_explorer`, `p3-decomp-grid`);
+      renderCheckGroup(`p3_ct_match`, `p3-ct-grid`);
+      renderCheckGroup(`p3_file_sim`, `p3-file-grid`);
+      renderCheckGroup(`p3_dict_lib`, `p3-dict-grid`);
+
+      renderCheckGroup(`p4_error_types`, `p4-error-grid`);
+      renderCheckGroup(`p4_test_lab`, `p4-testdata-grid`);
+      renderCheckGroup(`p4_opt_check`, `p4-opt-grid`);
+
+      updateSelectionSim();
+      updateBooleanSim();
+      updateRangeExplorer();
+      inspectChartNode(`setup`, document.querySelector(`#page-3 .diagram-box .choice-btn`));
+      runAgeTest();
+      renderDebugger();
+      updateMasteryProgress();
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+          const ind = document.getElementById(`save-indicator`);
+          if (ind) ind.textContent = `Progress saved`;
+        }
+      } catch (e) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(appState, saved);
+            if (appState.traceInputs) {
+              const s1 = document.getElementById(`trace-step-1`);
+              const s2 = document.getElementById(`trace-step-2`);
+              const s3 = document.getElementById(`trace-step-3`);
+              const s4 = document.getElementById(`trace-step-4`);
+              if (s1 && appState.traceInputs.s1) s1.value = appState.traceInputs.s1;
+              if (s2 && appState.traceInputs.s2) s2.value = appState.traceInputs.s2;
+              if (s3 && appState.traceInputs.s3) s3.value = appState.traceInputs.s3;
+              if (s4 && appState.traceInputs.s4) s4.value = appState.traceInputs.s4;
+              if (appState.traceScore > 0) {
+                const badge = document.getElementById(`status-p2_trace_table`);
+                if (badge) {
+                  badge.textContent = `${appState.traceScore} / 4 Verified`;
+                  if (appState.traceScore === 4) badge.classList.add(`tag-done`);
+                }
+              }
+            }
+          }
+        }
+      } catch (e) {
+        // Ignore load errors in standalone preview
+      }
+
+      renderAllModules();
+      if (appState.fileStepReached > 0) runFileModeStep(appState.fileStepReached);
+      if (appState.errorsVerified) runErrorsCheck();
+
+      const startPage = [1, 2, 3, 4].includes(appState.currentPage) ? appState.currentPage : 1;
+      [1, 2, 3, 4].forEach(function(num) {
+        const sec = document.getElementById(`page-${num}`);
+        const nav = document.getElementById(`nav-page-${num}`);
+        if (sec) sec.classList.toggle(`is-active`, num === startPage);
+        if (nav) {
+          nav.classList.toggle(`is-active`, num === startPage);
+          if (num === startPage) nav.setAttribute(`aria-current`, `page`);
+          else nav.removeAttribute(`aria-current`);
+        }
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
