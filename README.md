@@ -25,22 +25,6 @@ Every week follows the same pattern:
 
 Progress is shown across the 12 week tabs.
 
-## How to use
-
-Open `index.html` in any modern web browser. No installation or internet connection is needed, apart from the web fonts, which fall back to system fonts if offline.
-
-### Publish with GitHub Pages
-
-1. Put `index.html` in the root of the repository.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and the `/ (root)` folder, then save.
-4. Your site will be available at `https://<your-username>.github.io/<repository-name>/`.
-
-Note: a published page is public, and its source code can be viewed by anyone who opens it.
-
-## Progress saving
-
-Saving of progress and written answers depends on the platform hosting the page. When the page is opened as a plain file or on GitHub Pages, progress may not persist between visits.
 
 ## Ownership and licence
 
