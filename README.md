@@ -1,9 +1,5 @@
 # IFYCO002 Computer Science
 
-An interactive study guide for the IFY Computer Science module, covering programming fundamentals through to computer systems. It is a single self-contained web page (`index.html`) with no build step.
-
-**Author:** Muhammad Abdullah Niazi
-
 ## What is inside
 
 | Weeks | Topic area |
