@@ -928,6 +928,50 @@
   
     .site-footer { max-width: 980px; margin: var(--space-xl) auto 0; padding: var(--space-md) var(--space-lg); border-top: var(--rule); color: var(--on-surface-variant); font-size: 0.8125rem; text-align: center; }
     .site-footer p { margin: 0 0 var(--space-xs); }
+  
+    /* Tighter spacing: less nested padding */
+    .study-page { gap: var(--space-md); }
+    .page-hero { padding-bottom: var(--space-sm); }
+    .content-section { padding: var(--space-md); gap: var(--space-md); }
+    .layer, .check-card, .game-shell { padding: var(--space-md); }
+    .game-shell { gap: var(--space-md); }
+    .content-section.game-section { background: var(--background); }
+    .split-even { gap: var(--space-md); }
+    .split-asymmetric { gap: var(--space-lg); }
+    .key-tile { padding: var(--space-sm) var(--space-md); }
+    .key-value { font-size: 1.5rem; }
+    .section-title { margin-bottom: var(--space-sm); }
+    .intro-card { padding: var(--space-md); gap: var(--space-md); }
+    .fig { max-width: 300px; margin: 0 auto; }
+  
+    /* Left contents panel */
+    .header-inner { max-width: 1280px; padding-bottom: var(--space-md); }
+    .layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: var(--space-lg); max-width: 1280px; margin: 0 auto; padding: 0 var(--space-lg); align-items: start; }
+    .layout .page-grid { max-width: none; margin: 0; padding: var(--space-lg) 0; }
+    .side-nav { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: var(--space-lg) 0; }
+    .side-nav > .label { margin-bottom: var(--space-sm); }
+    .side-nav .page-nav { display: flex; flex-direction: column; overflow: visible; border-top: var(--rule); margin: 0; }
+    .side-nav .page-tab:nth-child(n) { width: 100%; text-align: left; border-right: 0; border-bottom: var(--rule); border-left: 3px solid transparent; padding: var(--space-sm) var(--space-md); }
+    .side-nav .page-tab.is-active { border-left-color: var(--primary); background: var(--surface-container); }
+    .side-nav .page-tab-title { display: block; font-size: 0.9375rem; font-weight: 600; margin-top: 2px; }
+    .side-sub { display: none; list-style: none; margin: 0; padding: var(--space-xs) 0 var(--space-sm) var(--space-md); border-left: 3px solid var(--primary); background: var(--surface-container); }
+    .page-tab.is-active + .side-sub { display: block; }
+    .side-sub a { display: block; padding: 3px var(--space-md) 3px 0; font-size: 0.8125rem; line-height: 1.35; color: var(--on-surface-variant); text-decoration: none; }
+    .side-sub a:hover { color: var(--primary); text-decoration: underline; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; gap: 0; padding: 0 var(--space-md); }
+      .side-nav { position: static; max-height: none; padding: var(--space-sm) 0 0; }
+      .side-nav > .label, .side-sub { display: none !important; }
+      .side-nav .page-nav { flex-direction: row; overflow-x: auto; }
+      .side-nav .page-tab:nth-child(n) { width: auto; flex: 0 0 auto; border-right: var(--rule); border-bottom: 0; border-left: 0; }
+      .side-nav .page-tab-title { display: none; }
+    }
+  
+    /* Slim left panel: week names only */
+    .layout { grid-template-columns: 130px minmax(0, 1fr); gap: var(--space-md); }
+    .side-nav > .label, .side-sub, .side-nav .page-tab-title, .side-nav .page-tab .tag { display: none !important; }
+    .side-nav .page-tab:nth-child(n) { padding: var(--space-sm) var(--space-md); font-weight: 600; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -952,7 +996,10 @@
 </div>
 </div>
 </div>
-<nav aria-label="Course study pages, Weeks 1 to 12" class="page-nav"><button title="Introduction to Computer Science" aria-current="page" class="page-tab is-active" id="nav-page-1" onclick="goToPage(1)" type="button"><span class="page-tab-kicker"><span>Week 1</span><span class="tag" id="badge-page-1">0/4</span></span><span class="page-tab-title">Introduction to Computer Science</span></button><button title="Python Programming Basics" class="page-tab" id="nav-page-2" onclick="goToPage(2)" type="button"><span class="page-tab-kicker"><span>Week 2</span><span class="tag" id="badge-page-2">0/3</span></span><span class="page-tab-title">Python Programming Basics</span></button><button title="Flowcharts &amp; Algorithm Design" class="page-tab" id="nav-page-3" onclick="goToPage(3)" type="button"><span class="page-tab-kicker"><span>Week 3</span><span class="tag" id="badge-page-3">0/3</span></span><span class="page-tab-title">Flowcharts &amp; Algorithm Design</span></button><button title="Iteration, Lists &amp; Functions" class="page-tab" id="nav-page-4" onclick="goToPage(4)" type="button"><span class="page-tab-kicker"><span>Week 4</span><span class="tag" id="badge-page-4">0/3</span></span><span class="page-tab-title">Iteration, Lists &amp; Functions</span></button>
+
+</div>
+</header>
+<div class="layout"><aside class="side-nav" aria-label="Contents"><span class="label">Contents</span><nav aria-label="Course study pages, Weeks 1 to 12" class="page-nav"><button title="Introduction to Computer Science" aria-current="page" class="page-tab is-active" id="nav-page-1" onclick="goToPage(1)" type="button"><span class="page-tab-kicker"><span>Week 1</span><span class="tag" id="badge-page-1">0/4</span></span><span class="page-tab-title">Introduction to Computer Science</span></button><button title="Python Programming Basics" class="page-tab" id="nav-page-2" onclick="goToPage(2)" type="button"><span class="page-tab-kicker"><span>Week 2</span><span class="tag" id="badge-page-2">0/3</span></span><span class="page-tab-title">Python Programming Basics</span></button><button title="Flowcharts &amp; Algorithm Design" class="page-tab" id="nav-page-3" onclick="goToPage(3)" type="button"><span class="page-tab-kicker"><span>Week 3</span><span class="tag" id="badge-page-3">0/3</span></span><span class="page-tab-title">Flowcharts &amp; Algorithm Design</span></button><button title="Iteration, Lists &amp; Functions" class="page-tab" id="nav-page-4" onclick="goToPage(4)" type="button"><span class="page-tab-kicker"><span>Week 4</span><span class="tag" id="badge-page-4">0/3</span></span><span class="page-tab-title">Iteration, Lists &amp; Functions</span></button>
 <button title="Problem Analysis &amp; Abstraction" class="page-tab" id="nav-page-5" onclick="goToPage(5)" type="button">
 <span class="page-tab-kicker"><span>Week 5</span><span class="tag" id="badge-page-5">0/3</span></span>
 <span class="page-tab-title">Problem Analysis &amp; Abstraction</span>
@@ -993,10 +1040,7 @@
 <span class="page-tab-title">Operating Systems</span>
 
 </button>
-</nav>
-</div>
-</header>
-<main class="page-grid"><article aria-label="Week 1: Introduction to Computer Science" class="study-page is-active" id="page-1"><div class="page-hero">
+</nav></aside><main class="page-grid"><article aria-label="Week 1: Introduction to Computer Science" class="study-page is-active" id="page-1"><div class="page-hero">
 <span class="label">Week 01 · Introduction to Computer Science</span>
 <h2 class="headline-display"><strong>Computer Science</strong> is Problem Solving — <strong>Python</strong> is the Tool</h2>
 <p class="prose">Computer Science is the study of computation and problem solving. Algorithms, data and abstraction help us describe a problem and plan a solution. Coding is one tool we use.</p>
@@ -1018,7 +1062,7 @@
 </div>
 </div>
 <div class="layer" id="w1-ipo-reference">
-<span class="label">An algorithm has input, processing and outputp. 288</span>
+<span class="label">An algorithm has input, processing and output</span>
 <div class="kpi-strip">
 <div class="key-tile"><span class="label">01 · Input</span><div class="subhead">What goes in?</div><span>Two values: <code>8</code> and <code>12</code></span></div>
 <div class="key-tile"><span class="label">02 · Processing</span><div class="subhead">What happens?</div><span>Add the values: <code>8 + 12</code></span></div>
@@ -1036,7 +1080,7 @@
 <p>Python is case-sensitive. Match quotation marks and parentheses, and use indentation for code blocks.</p>
 </div>
 <div class="layer" id="w1-ide-tools">
-<span class="label">What the IDE gives youp. 313</span>
+<span class="label">What the IDE gives you</span>
 <table class="data-table">
 <thead><tr><th>Tool</th><th>Purpose</th></tr></thead>
 <tbody>
@@ -1249,7 +1293,7 @@ for command in commands:
 <p class="prose">Programs follow Input → Process → Output. input() collects text; use int() or float() when you need a number for a calculation.</p>
 <p class="prose">Selection uses if, elif and else. Comparison operators test values; and, or and not combine conditions. Use == to compare and = to assign.</p>
 <div class="layer" id="w2-program-constructs">
-<span class="label">Three basic programming constructsp. 294</span>
+<span class="label">Three basic programming constructs</span>
 <table class="data-table">
 <thead><tr><th>Construct</th><th>What it does</th><th>Python example</th></tr></thead>
 <tbody>
@@ -1607,7 +1651,7 @@ ENDIF</pre></div>
 <p class="prose">Watch for common loop errors: range(10) gives 0–9, a while loop can run forever if its condition never changes, and indentation controls what repeats.</p>
 <p class="prose">A repeat-until pattern runs at least once. In Python, it can be represented with while True and break.</p>
 <div class="layer" id="w4-loop-reference">
-<span class="label">Choosing an iteration structurepp. 299–301</span>
+<span class="label">Choosing an iteration structure</span>
 <table class="data-table">
 <thead><tr><th>Loop</th><th>When to use it</th><th>Test / stopping rule</th></tr></thead>
 <tbody>
@@ -1664,7 +1708,7 @@ ENDIF</pre></div>
 </table>
 </div>
 <div class="layer" id="w4-subroutine-reference" style="margin-top: var(--space-md);">
-<span class="label">Subroutine vocabularyp. 303</span>
+<span class="label">Subroutine vocabulary</span>
 <table class="data-table">
 <tbody>
 <tr><td><strong>Function</strong></td><td>A named block that can return a value.</td></tr>
@@ -1778,7 +1822,7 @@ while True:
 <div>
 <p class="prose">A clear problem statement identifies what data is required, what must happen to that data, and what the program should produce. The process often becomes a set of functions.</p>
 <div class="layer" id="w5-ipo-reference">
-<span class="label">The IPO modelp. 265</span>
+<span class="label">The IPO model</span>
 <div class="kpi-strip">
 <div class="key-tile"><span class="label">01 · Input</span><div class="subhead">What goes in?</div><span>Category and spending amount.</span></div>
 <div class="key-tile"><span class="label">02 · Process</span><div class="subhead">What happens?</div><span>Validate, total and calculate percentages.</span></div>
@@ -1819,7 +1863,7 @@ while True:
 <h3 class="section-title">Decompose, Abstract and Generalise</h3>
 <div class="split-even">
 <div class="layer">
-<span class="label">Decompositionp. 268</span>
+<span class="label">Decomposition</span>
 <p class="prose">Break a larger task into smaller parts that can be developed and tested separately.</p>
 <table class="data-table">
 <thead><tr><th>Canteen app part</th><th>Possible sub-procedure</th></tr></thead>
@@ -1832,7 +1876,7 @@ while True:
 <p class="prose">A structure chart shows the main task at the top and its sub-procedures underneath.</p>
 </div>
 <div class="layer">
-<span class="label">Abstractionp. 260</span>
+<span class="label">Abstraction</span>
 <p class="prose">Representational abstraction removes unnecessary detail. A metro map keeps stations and connections but does not need to show every building or tree.</p>
 <span class="label">Pattern recognition → generalisation</span>
 <p class="prose">When several lines of code follow the same pattern, replace them with one reusable function. Parameters supply the values that change.</p>
@@ -2001,7 +2045,7 @@ def main():
 <h3 class="section-title">Files as Records and Handling Missing Files</h3>
 <div class="split-even">
 <div class="layer">
-<span class="label">A record in a text filep. 179</span>
+<span class="label">A record in a text file</span>
 <p class="prose">A simple text-file format can store one record on each line. In the example below, a comma separates the name and score. A record is read as text, so the score must be converted before numeric calculations.</p>
 <div class="code-panel">
 <div class="code-header"><span>record.py</span><span>CSV-style line</span></div>
@@ -2172,7 +2216,7 @@ print(random.choice(TIPS))</pre></div></div>
 <div class="split-even">
 <div>
 <p class="prose">A trace table follows variable values as statements execute. In an IDE, breakpoints pause the program, watches display variable values, and step controls execute one part of the program at a time.</p>
-<div class="notice"><span class="label">IDE toolspp. 313–315</span><p>Set a breakpoint on a line, inspect the variables, step through the statements and compare the values with the result you expect.</p></div>
+<div class="notice"><span class="label">IDE tools</span><p>Set a breakpoint on a line, inspect the variables, step through the statements and compare the values with the result you expect.</p></div>
 <div class="check-card" id="w7-debug-check">
 <div class="check-header"><div><span class="label">Interactive Debugger</span><div class="subhead" id="dbg-status-label">Step 1 of 8 · Line 1</div></div><span class="tag" id="status-p4_debugger">Step 1/8</span></div>
 <div class="code-panel"><div class="code-header"><span>trace.py</span><span>Breakpoint and watch</span></div><pre class="code-body" id="dbg-code-view"></pre></div>
@@ -2199,7 +2243,7 @@ print(random.choice(TIPS))</pre></div></div>
 <h3 class="section-title">Test Stages and Improving Efficiency</h3>
 <div class="split-even">
 <div class="layer">
-<span class="label">Testing stagesp. 52</span>
+<span class="label">Testing stages</span>
 <table class="data-table">
 <thead><tr><th>Stage</th><th>What is tested?</th></tr></thead>
 <tbody>
@@ -2705,8 +2749,8 @@ else:
 <section class="content-section page-end-nav"><div class="choice-group"><button class="btn btn-secondary" onclick="goToPage(11)" type="button">← Previous: Week 11 — Hardware</button><button class="btn btn-primary" onclick="goToPage(1)" type="button">Return to Week 01 Overview ↑</button></div></section>
 </article>
 
-</main><footer class="site-footer"><p>© 2026 Muhammad Abdullah Niazi. All rights reserved.</p></footer>
-<footer class="site-footer">
+</main></div><footer class="site-footer">
+<p>© 2026 Muhammad Abdullah Niazi. All rights reserved.</p>
 <span class="label" id="save-indicator">Checking progress storage…</span>
 </footer>
 <api-shim></api-shim>
@@ -3860,6 +3904,7 @@ else:
       renderAllModules();
       injectLearningLoop();
       injectIntroVisuals();
+      buildSideContents();
       if (appState.errorsVerified) runErrorsCheck();
 
       const startPage = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].includes(appState.currentPage) ? appState.currentPage : 1;
@@ -3990,6 +4035,30 @@ else:
         const svg = '<svg class="fig" viewBox="0 0 320 160" role="img" aria-label="' + ALT[w] + '"><defs><marker id="ah' + w + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>' + FIG[w].split('#AH').join('#ah' + w) + '</svg>';
         anchor.insertAdjacentHTML('afterend', '<section class="intro-card" aria-label="Remember this">' + svg + '<div><span class="label">Week ' + w + '</span><h3 class="subhead">Remember this</h3><ul>' + REMEMBER[w].map(function(x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></section>');
       }
+    }
+
+    
+    function buildSideContents() {
+      document.querySelectorAll('.study-page').forEach(function(pg) {
+        const n = pg.id.replace('page-', '');
+        const tab = document.getElementById('nav-page-' + n);
+        if (!tab || tab.dataset.sub) return;
+        tab.dataset.sub = '1';
+        const heads = pg.querySelectorAll('.section-title');
+        if (!heads.length) return;
+        const ul = document.createElement('ul');
+        ul.className = 'side-sub';
+        heads.forEach(function(h, i) {
+          if (!h.id) h.id = 'w' + n + '-s' + (i + 1);
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = '#' + h.id;
+          a.textContent = h.textContent.replace('Interactive Coding Mission · ', 'Mission: ');
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        tab.insertAdjacentElement('afterend', ul);
+      });
     }
 
     document.addEventListener(`DOMContentLoaded`, initApp);
